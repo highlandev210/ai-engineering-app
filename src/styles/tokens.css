@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Overpass:wght@400;600;700;800&display=swap');
+
+/* Route map: flat colour, road-sign type, and lines with stops as the only decoration. */
+:root {
+  --ink: #10264a;
+  --paper: #ffffff;
+  --pale: #e9eef4;
+  --quiet: #5a6b85;
+
+  /* The three lines. Always name the line too: colour is never the only clue. */
+  --green: #00855a;
+  --red: #d3302a;
+  --blue: #1565c0;
+  --off: #c3ccd7; /* lines off the route, and dividers; never text */
+
+  --here: #ffd21f; /* "you are here" and main buttons, with ink text */
+  --right: #00734d; /* white text on these two */
+  --wrong: #a8231e;
+
+  --font-body: 'Overpass', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  color-scheme: light;
+}
