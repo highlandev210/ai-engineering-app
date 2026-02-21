@@ -1,0 +1,35 @@
+07 · You are the market maker
+
+Market Microstructure, lesson 7
+
+You are the market maker
+
+Quote a bid and an ask, and meet traders who know more than you. So far you've sent orders into someone else's book. Now you wait in it, on both sides at once, and anyone can trade with you. This lesson shows what that earns, and what it costs when some traders know more than you. You need the spread and the mid from "What an exchange is".
+
+Part 1. A bid and an ask at once
+
+Work out what a two-sided quote earns from traders who know no more than you.
+You think GULL is worth 100. You post a bid at 99.90 and an ask at 100.10, and you keep both up. Anyone who wants to sell can sell to you, and anyone who wants to buy can buy from you.
+Example 1.1
+
+Sixteen trades, no news
+
+Sixteen traders come, one share each: 8 buy from you at 100.10 and 8 sell to you at 99.90. Nobody knows anything new, and GULL stays worth 100. What did you make?
+Sell to the buyers 8 × 100.10 = 800.80 You take in cash and owe 8 shares.
+Buy from the sellers 8 × 99.90 = 799.20 You pay out cash and get the 8 shares back. You hold nothing.
+Count the cash 800.80 − 799.20 = 1.60 That's all profit, since you hold no shares.
+Divide by the trades 1.60 ÷ 16 = 0.10 Each trader paid you the gap between 100 and your price.
+Answer 1.60, or 0.10 a trade.
+A buyer paid 100.10 for something worth 100, and a seller took 99.90 for it. Either way the trader gave you 0.10, measured from your guess. You earn it whichever way they trade, as long as they know no more than you.
+Market maker, quote and half-spread
+A market maker keeps a bid and an ask up at the same time, so anyone can trade with them either way. The pair is a quote. The distance from your guess to either side is the half-spread: 0.10 here.
+each uninformed trade earns the half-spread
+You earn the half-spread a trade, not the whole spread. The full 0.20 comes only from a pair, one buy and one sell. And it needs both kinds to come: sixteen buyers and no sellers would leave you short 16 shares, which "Inventory" takes up.
+Your turn
+You quote 49.95 / 50.05 around a guess of 50. Thirty traders buy and thirty sell, one share each, and the value stays 50. What did you make?
+A 1.50
+B 3.00
+C 6.00
+D 0, since the buys and sells cancel
+Spotted a mistake? 
+.
