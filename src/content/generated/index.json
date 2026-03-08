@@ -1,0 +1,1631 @@
+{
+  "collections": [
+    {
+      "id": "ai",
+      "name": "AI Engineering",
+      "modules": [
+        {
+          "id": "courses/classical-ml",
+          "slug": "classical-ml",
+          "title": "Classical Machine Learning",
+          "summary": "Fit models to tables of data, and measure them honestly.",
+          "lessons": [
+            {
+              "id": "courses/classical-ml/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Learning a function from examples",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need a little Python and school algebra: y = 2x + 1 draws a straight line."
+            },
+            {
+              "id": "courses/classical-ml/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Linear regression",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the five flats from \"Learning a function from examples\": features, a label and a model with numbers to fill in."
+            },
+            {
+              "id": "courses/classical-ml/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Training, validation and test sets",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need mean squared error and fitting from \"Linear regression\"."
+            },
+            {
+              "id": "courses/classical-ml/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Regularisation with L1 and L2",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need mean squared error from \"Linear regression\" and validation rows from \"Training, validation and test sets\"."
+            },
+            {
+              "id": "courses/classical-ml/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Logistic regression",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the weighted sum and gradient descent from \"Linear regression\"."
+            },
+            {
+              "id": "courses/classical-ml/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Measuring a classifier",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need churn probabilities from \"Logistic regression\" and validation rows from \"Training, validation and test sets\"."
+            },
+            {
+              "id": "courses/classical-ml/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Cross-validation and tuning",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need held-out rows from \"Training, validation and test sets\" and the penalty setting C from \"Regularisation with L1 and L2\"; the code uses a scaled logistic regression from \"Logistic regression\"."
+            },
+            {
+              "id": "courses/classical-ml/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Decision trees",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need overfitting from \"Training, validation and test sets\" and the do-nothing baseline from \"Measuring a classifier\"."
+            },
+            {
+              "id": "courses/classical-ml/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Random forests and gradient boosting",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need \"Decision trees\" and the k folds of \"Cross-validation and tuning\"."
+            },
+            {
+              "id": "courses/classical-ml/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Preparing features",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need \"Logistic regression\", the penalty from \"Regularisation with L1 and L2\" and the folds of \"Cross-validation and tuning\"."
+            },
+            {
+              "id": "courses/classical-ml/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Data leakage",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the held-out rows of \"Training, validation and test sets\" and the pipeline from \"Preparing features\"."
+            },
+            {
+              "id": "courses/classical-ml/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Clustering and PCA",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need squared error from \"Linear regression\" and standardising from \"Preparing features\"."
+            },
+            {
+              "id": "courses/classical-ml/13",
+              "slug": "13",
+              "number": "13",
+              "title": "Capstone: a tabular model end to end",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need \"Measuring a classifier\", \"Cross-validation and tuning\", \"Preparing features\" and \"Data leakage\"; the rest of the module helps."
+            }
+          ]
+        },
+        {
+          "id": "courses/neural-networks",
+          "slug": "neural-networks",
+          "title": "Neural Networks",
+          "summary": "Build a small network and train it with gradients you compute.",
+          "lessons": [
+            {
+              "id": "courses/neural-networks/01",
+              "slug": "01",
+              "number": "01",
+              "title": "One neuron",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need to multiply and add, and to read a little Python."
+            },
+            {
+              "id": "courses/neural-networks/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Stacking neurons into layers",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the weighted sum and ReLU from \"One neuron\"."
+            },
+            {
+              "id": "courses/neural-networks/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Loss functions",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the forward pass from the last lesson and a calculator with an ln key."
+            },
+            {
+              "id": "courses/neural-networks/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Updating weights with gradients",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the loss from \"Loss functions\", and its bowl for the apple prices, with the floor at w = 2."
+            },
+            {
+              "id": "courses/neural-networks/05",
+              "slug": "05",
+              "number": "05",
+              "title": "The chain rule by hand",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the slopes and learning rate from that lesson, and tanh from \"One neuron\"."
+            },
+            {
+              "id": "courses/neural-networks/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Autograd you can step through",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the add, multiply and tanh rules from that lesson."
+            },
+            {
+              "id": "courses/neural-networks/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Backprop through softmax and cross-entropy",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need cross-entropy, −ln of the probability given to the right answer, from \"Loss functions\", and the chain rule from \"The chain rule by hand\"."
+            },
+            {
+              "id": "courses/neural-networks/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Diagnosing a network that won't train",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the learning rate from \"Updating weights with gradients\" and the tanh rule from \"The chain rule by hand\"."
+            },
+            {
+              "id": "courses/neural-networks/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Momentum, Adam and learning-rate schedules",
+              "preview": true,
+              "parts": 4
+            },
+            {
+              "id": "courses/neural-networks/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Train a classifier on your own autograd",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need that class from \"Autograd you can step through\", cross-entropy from \"Loss functions\", and the starting-weight rule from \"Diagnosing a network that won't train\"."
+            }
+          ]
+        },
+        {
+          "id": "courses/tokens-embeddings",
+          "slug": "tokens-embeddings",
+          "title": "Tokens and Embeddings",
+          "summary": "How text becomes numbers a model can learn from.",
+          "lessons": [
+            {
+              "id": "courses/tokens-embeddings/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Text as bytes, bytes as tokens",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need to know that a network takes numbers in (\"One neuron\"), and a little Python."
+            },
+            {
+              "id": "courses/tokens-embeddings/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Training a BPE tokenizer",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the bytes and token IDs from \"Text as bytes, bytes as tokens\"."
+            },
+            {
+              "id": "courses/tokens-embeddings/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Tokenizer quirks: numbers, spelling, languages",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need BPE from \"Training a BPE tokenizer\". The examples use GPT-2's and GPT-4o's real tokenizers, and the Tiktokenizer web app shows the same cuts."
+            },
+            {
+              "id": "courses/tokens-embeddings/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Looking up a token's vector",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need token IDs from \"Training a BPE tokenizer\" and a layer's weights from \"Stacking neurons into layers\"."
+            },
+            {
+              "id": "courses/tokens-embeddings/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Cosine similarity and the dot product",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the rows of numbers from \"Looking up a token's vector\"."
+            },
+            {
+              "id": "courses/tokens-embeddings/06",
+              "slug": "06",
+              "number": "06",
+              "title": "The distributional hypothesis",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need cosine similarity from \"Cosine similarity and the dot product\" and the sigmoid from \"One neuron\"."
+            },
+            {
+              "id": "courses/tokens-embeddings/07",
+              "slug": "07",
+              "number": "07",
+              "title": "A tour of trained embedding spaces",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need where embeddings come from (\"The distributional hypothesis\") and cosine similarity (\"Cosine similarity and the dot product\")."
+            },
+            {
+              "id": "courses/tokens-embeddings/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Blind spots of cosine similarity",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need cosine similarity (\"Cosine similarity and the dot product\") and neighbour counts (\"The distributional hypothesis\")."
+            },
+            {
+              "id": "courses/tokens-embeddings/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Semantic search and clustering",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need cosine similarity and its blind spots (\"Cosine similarity and the dot product\", \"Blind spots of cosine similarity\") and k-means (\"Clustering and PCA\" in Classical Machine Learning)."
+            },
+            {
+              "id": "courses/tokens-embeddings/10",
+              "slug": "10",
+              "number": "10",
+              "title": "A bigram language model",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need softmax and cross-entropy from \"Backprop through softmax and cross-entropy\" and lookups from \"Looking up a token's vector\"."
+            },
+            {
+              "id": "courses/tokens-embeddings/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Bits per byte",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need average negative log-likelihood (\"A bigram language model\") and how differently tokenizers cut one text (\"Tokenizer quirks: numbers, spelling, languages\")."
+            },
+            {
+              "id": "courses/tokens-embeddings/12",
+              "slug": "12",
+              "number": "12",
+              "title": "How embedding models are trained",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need cosine similarity (\"Cosine similarity and the dot product\") and softmax with cross-entropy (Neural Networks' \"Backprop through softmax and cross-entropy\")."
+            }
+          ]
+        },
+        {
+          "id": "courses/transformers",
+          "slug": "transformers",
+          "title": "Transformers",
+          "summary": "Build the architecture behind every modern language model.",
+          "lessons": [
+            {
+              "id": "courses/transformers/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Context changes meaning",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the dot product and cosine from Tokens and Embeddings, and softmax from Neural Networks."
+            },
+            {
+              "id": "courses/transformers/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Attention as a soft lookup",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the dot product and softmax."
+            },
+            {
+              "id": "courses/transformers/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Why the scores are scaled",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need attention from the last lesson, and slopes and gradients from Neural Networks."
+            },
+            {
+              "id": "courses/transformers/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Masking future tokens",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need scores, softmax and the blend of values from \"Why the scores are scaled\"."
+            },
+            {
+              "id": "courses/transformers/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Heads in parallel",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need queries, keys, values and the mask from \"Why the scores are scaled\" and \"Masking future tokens\"."
+            },
+            {
+              "id": "courses/transformers/06",
+              "slug": "06",
+              "number": "06",
+              "title": "What trained heads learn",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need several heads per layer, from \"Heads in parallel\", and the causal mask from \"Masking future tokens\"."
+            },
+            {
+              "id": "courses/transformers/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Encoding word order and RoPE",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the dot product, \"Attention as a soft lookup\", and sine and cosine."
+            },
+            {
+              "id": "courses/transformers/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Norm, attention, MLP, residual",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need \"Heads in parallel\", and \"Stacking neurons into layers\" from Neural Networks."
+            },
+            {
+              "id": "courses/transformers/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Logits and softmax over the vocabulary",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need \"Norm, attention, MLP, residual\", the token table from \"Looking up a token's vector\", and softmax."
+            },
+            {
+              "id": "courses/transformers/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Autoregressive generation",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need \"Logits and softmax over the vocabulary\" and the causal mask from \"Masking future tokens\"."
+            },
+            {
+              "id": "courses/transformers/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Turning logits into choices",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the generation loop from \"Autoregressive generation\"."
+            },
+            {
+              "id": "courses/transformers/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Cutting the tail with top-k and top-p",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need temperature from \"Turning logits into choices\"."
+            },
+            {
+              "id": "courses/transformers/13",
+              "slug": "13",
+              "number": "13",
+              "title": "Seeds, reproducibility and picking settings",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need temperature and top-p from \"Turning logits into choices\" and \"Cutting the tail with top-k and top-p\"."
+            },
+            {
+              "id": "courses/transformers/14",
+              "slug": "14",
+              "number": "14",
+              "title": "What a model's probabilities are worth",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need softmax over the vocabulary (\"Logits and softmax over the vocabulary\") and calibration (\"Logistic regression\" in Classical Machine Learning)."
+            },
+            {
+              "id": "courses/transformers/15",
+              "slug": "15",
+              "number": "15",
+              "title": "Mixture of experts",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the four parts of a block from \"Norm, attention, MLP, residual\", and softmax."
+            },
+            {
+              "id": "courses/transformers/16",
+              "slug": "16",
+              "number": "16",
+              "title": "Linear attention and hybrid models",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need \"Attention as a soft lookup\"; the cache sizes follow \"How big the cache gets\", in Inference and Serving."
+            },
+            {
+              "id": "courses/transformers/17",
+              "slug": "17",
+              "number": "17",
+              "title": "Training a small GPT from zero",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need \"Norm, attention, MLP, residual\" and \"Autoregressive generation\"; \"Autograd you can step through\", in Neural Networks, helps with the training step."
+            }
+          ]
+        },
+        {
+          "id": "courses/training-tuning",
+          "slug": "training-tuning",
+          "title": "Training and Tuning",
+          "summary": "How a base model is trained, then turned into an assistant.",
+          "lessons": [
+            {
+              "id": "courses/training-tuning/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Building a pretraining dataset",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know what a token is (\"Text as bytes, bytes as tokens\" in Tokens and Embeddings)."
+            },
+            {
+              "id": "courses/training-tuning/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Pretraining",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need softmax (\"Logits and softmax over the vocabulary\" in Transformers) and the training loop (\"Updating weights with gradients\" in Neural Networks)."
+            },
+            {
+              "id": "courses/training-tuning/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Scaling laws",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the training loop from \"Pretraining\"."
+            },
+            {
+              "id": "courses/training-tuning/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Fixed-budget experiments",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need compute and the best model size from \"Scaling laws\", and bits per byte from \"Bits per byte\" (Tokens and Embeddings)."
+            },
+            {
+              "id": "courses/training-tuning/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Instruction tuning",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need the next-token loss from \"Pretraining\"."
+            },
+            {
+              "id": "courses/training-tuning/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Learning from preferences",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need the sigmoid from \"Logistic regression\" (Classical ML) and log-probabilities from \"Pretraining\"."
+            },
+            {
+              "id": "courses/training-tuning/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Rewarding checkable answers",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need reward models and RL from \"Learning from preferences\"."
+            },
+            {
+              "id": "courses/training-tuning/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Adapters and LoRA",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need fine-tuning from \"Instruction tuning\" and weight grids from \"Stacking neurons into layers\" (Neural Networks)."
+            },
+            {
+              "id": "courses/training-tuning/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Prompt, retrieve or fine-tune",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need fine-tuning from \"Instruction tuning\" and \"Adapters and LoRA\"."
+            },
+            {
+              "id": "courses/training-tuning/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Inside the RL step: policy gradients and PPO",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need softmax and its gradient, from \"Backprop through softmax and cross-entropy\" in Neural Networks."
+            },
+            {
+              "id": "courses/training-tuning/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Training across many GPUs",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the training loop from \"Pretraining\" and the memory count from \"Adapters and LoRA\"."
+            },
+            {
+              "id": "courses/training-tuning/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Distillation",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need softmax and cross-entropy from \"Pretraining\", and fine-tuning on examples from \"Instruction tuning\"."
+            },
+            {
+              "id": "courses/training-tuning/13",
+              "slug": "13",
+              "number": "13",
+              "title": "A fine-tuning run end to end",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the loss mask and checkpoint choice from \"Instruction tuning\", adapters from \"Adapters and LoRA\", and held-out sets from \"Training, validation and test sets\" (Classical ML)."
+            }
+          ]
+        },
+        {
+          "id": "courses/inference-serving",
+          "slug": "inference-serving",
+          "title": "Inference and Serving",
+          "summary": "Make a model answer fast and cheaply under real traffic.",
+          "lessons": [
+            {
+              "id": "courses/inference-serving/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Reading the prompt, writing the reply",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know that a model writes one token at a time and feeds each one back in (\"Autoregressive generation\" in Transformers)."
+            },
+            {
+              "id": "courses/inference-serving/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Caching keys and values",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need queries, keys and values (\"Attention as a soft lookup\") and the causal mask (\"Masking future tokens\")."
+            },
+            {
+              "id": "courses/inference-serving/03",
+              "slug": "03",
+              "number": "03",
+              "title": "How big the cache gets",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need what the cache holds, from \"Caching keys and values\"."
+            },
+            {
+              "id": "courses/inference-serving/04",
+              "slug": "04",
+              "number": "04",
+              "title": "The price of a long context",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need softmax over scores (\"Why the scores are scaled\") and the cache per token (\"How big the cache gets\")."
+            },
+            {
+              "id": "courses/inference-serving/05",
+              "slug": "05",
+              "number": "05",
+              "title": "First token and every token after",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need prefill and decode, and TTFT and TPOT, from \"Reading the prompt, writing the reply\"."
+            },
+            {
+              "id": "courses/inference-serving/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Percentiles and the slow tail",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the timings from \"First token and every token after\"."
+            },
+            {
+              "id": "courses/inference-serving/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Prompt length on different GPUs",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need compute-bound prefill from \"Reading the prompt, writing the reply\"."
+            },
+            {
+              "id": "courses/inference-serving/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Throughput and Little's law",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need tokens per second from \"First token and every token after\" and the cache per token from \"How big the cache gets\"."
+            },
+            {
+              "id": "courses/inference-serving/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Goodput under errors and timeouts",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the first token and the gaps between tokens from \"First token and every token after\", and capacity from \"Throughput and Little's law\"."
+            },
+            {
+              "id": "courses/inference-serving/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Time until the answer is usable",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need a streamed reply's finish time from \"First token and every token after\"."
+            },
+            {
+              "id": "courses/inference-serving/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Reading a roofline chart",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need prefill and decode from \"Reading the prompt, writing the reply\"."
+            },
+            {
+              "id": "courses/inference-serving/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Arithmetic intensity",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the ridge point from \"Reading a roofline chart\" and the cache per token from \"How big the cache gets\"."
+            },
+            {
+              "id": "courses/inference-serving/13",
+              "slug": "13",
+              "number": "13",
+              "title": "Continuous batching",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need the shared read of the weights from \"Reading the prompt, writing the reply\", the batch against each user's pace from \"Throughput and Little's law\", and the paged cache from \"How big the cache gets\"."
+            },
+            {
+              "id": "courses/inference-serving/14",
+              "slug": "14",
+              "number": "14",
+              "title": "Number formats",
+              "preview": false,
+              "parts": 1
+            },
+            {
+              "id": "courses/inference-serving/15",
+              "slug": "15",
+              "number": "15",
+              "title": "Quantizing weights",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/inference-serving/16",
+              "slug": "16",
+              "number": "16",
+              "title": "Layers that resist quantization",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need scales and group-wise quantization from \"Quantizing weights\"."
+            },
+            {
+              "id": "courses/inference-serving/17",
+              "slug": "17",
+              "number": "17",
+              "title": "GPTQ and AWQ",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/inference-serving/18",
+              "slug": "18",
+              "number": "18",
+              "title": "Prefix caching",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/inference-serving/19",
+              "slug": "19",
+              "number": "19",
+              "title": "Drafting with a small model",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/inference-serving/20",
+              "slug": "20",
+              "number": "20",
+              "title": "Pricing a single request",
+              "preview": false,
+              "parts": 5
+            },
+            {
+              "id": "courses/inference-serving/21",
+              "slug": "21",
+              "number": "21",
+              "title": "Designing a fair benchmark",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/inference-serving/22",
+              "slug": "22",
+              "number": "22",
+              "title": "Serving a mixture of experts",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the router from \"Mixture of experts\" in Transformers, and memory-bound decode from \"Reading the prompt, writing the reply\"."
+            },
+            {
+              "id": "courses/inference-serving/23",
+              "slug": "23",
+              "number": "23",
+              "title": "Contexts that don't fit",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the cache per token from \"How big the cache gets\" and the window from \"The price of a long context\"."
+            },
+            {
+              "id": "courses/inference-serving/24",
+              "slug": "24",
+              "number": "24",
+              "title": "Running a model server",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need Little's law from \"Throughput and Little's law\" and preemption from \"Continuous batching\"."
+            },
+            {
+              "id": "courses/inference-serving/25",
+              "slug": "25",
+              "number": "25",
+              "title": "Capstone: profile and fix a slow model",
+              "preview": false,
+              "parts": 4
+            }
+          ]
+        },
+        {
+          "id": "courses/prompting",
+          "slug": "prompting",
+          "title": "Prompting",
+          "summary": "Get reliable, well-formed answers out of a model.",
+          "lessons": [
+            {
+              "id": "courses/prompting/01",
+              "slug": "01",
+              "number": "01",
+              "title": "How a chat request is built",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know that a model reads text as tokens (\"Text as bytes, bytes as tokens\" in Tokens and Embeddings) and a little Python."
+            },
+            {
+              "id": "courses/prompting/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Who outranks whom in a prompt",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know that a chat request is a list of system, user and assistant messages (\"How a chat request is built\")."
+            },
+            {
+              "id": "courses/prompting/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Few-shot examples",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know that a chat request is a list of system, user and assistant messages (\"How a chat request is built\")."
+            },
+            {
+              "id": "courses/prompting/04",
+              "slug": "04",
+              "number": "04",
+              "title": "JSON that always parses",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need \"How a chat request is built\"; it helps to have seen JSON, text like {\"qty\": 2}."
+            },
+            {
+              "id": "courses/prompting/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Grammars that constrain decoding",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need softmax from \"Logits and softmax over the vocabulary\" (Transformers) and schemas from \"JSON that always parses\"."
+            },
+            {
+              "id": "courses/prompting/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Letting the model call functions",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need \"How a chat request is built\" and JSON Schema from \"JSON that always parses\"."
+            },
+            {
+              "id": "courses/prompting/07",
+              "slug": "07",
+              "number": "07",
+              "title": "A budget for the context window",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need \"Letting the model call functions\" and the cost of a long prompt from \"The price of a long context\" in Inference and Serving."
+            },
+            {
+              "id": "courses/prompting/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Order effects in long prompts",
+              "preview": false,
+              "parts": 3
+            },
+            {
+              "id": "courses/prompting/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Fitting more into the window",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need \"A budget for the context window\" and \"Order effects in long prompts\"."
+            },
+            {
+              "id": "courses/prompting/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Capstone: a prompt pipeline for a support desk",
+              "preview": false,
+              "parts": 4
+            }
+          ]
+        },
+        {
+          "id": "courses/evals",
+          "slug": "evals",
+          "title": "Evaluation",
+          "summary": "Measure whether an AI system is actually getting better.",
+          "lessons": [
+            {
+              "id": "courses/evals/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Specifying a good output",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Rubrics",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need criteria and pass rates from \"Specifying a good output\"."
+            },
+            {
+              "id": "courses/evals/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Read the failures first",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need pass rates and error bars from \"Specifying a good output\", and yes or no checks from \"Rubrics\"."
+            },
+            {
+              "id": "courses/evals/04",
+              "slug": "04",
+              "number": "04",
+              "title": "The confusion matrix",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need the four boxes, precision and recall from \"Measuring a classifier\" (Classical Machine Learning), and slices from \"Read the failures first\"."
+            },
+            {
+              "id": "courses/evals/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Overlap metrics: BLEU, ROUGE, BERTScore",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Models as graders",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/07",
+              "slug": "07",
+              "number": "07",
+              "title": "How model graders are biased",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/08",
+              "slug": "08",
+              "number": "08",
+              "title": "People as graders",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Baselines",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Ablations",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Is the new version really better",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need percentages and square roots, nothing more."
+            },
+            {
+              "id": "courses/evals/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Multiple testing in experiments",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need the paired comparison and its wobble from \"Is the new version really better\", and the split into training, validation and test sets from \"Training, validation and test sets\" (Classical Machine Learning)."
+            },
+            {
+              "id": "courses/evals/13",
+              "slug": "13",
+              "number": "13",
+              "title": "Treating prompts like code",
+              "preview": false,
+              "parts": 1
+            },
+            {
+              "id": "courses/evals/14",
+              "slug": "14",
+              "number": "14",
+              "title": "Testing a prompt change",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/15",
+              "slug": "15",
+              "number": "15",
+              "title": "Scoring generated text",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/evals/16",
+              "slug": "16",
+              "number": "16",
+              "title": "Capstone: an evaluation report",
+              "preview": false,
+              "parts": 4
+            }
+          ]
+        },
+        {
+          "id": "courses/search-retrieval",
+          "slug": "search-retrieval",
+          "title": "Search and Retrieval",
+          "summary": "Find the right text and ground a model's answer in it.",
+          "lessons": [
+            {
+              "id": "courses/search-retrieval/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Keyword search with TF-IDF and BM25",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need a little Python, and a calculator with a natural log key (ln)."
+            },
+            {
+              "id": "courses/search-retrieval/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Vector search",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need BM25 from \"Keyword search with TF-IDF and BM25\" and cosine similarity from \"Cosine similarity and the dot product\"."
+            },
+            {
+              "id": "courses/search-retrieval/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Combining keyword and vector search",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need BM25 and cosine similarity from the last two lessons, and recall from \"The confusion matrix\"."
+            },
+            {
+              "id": "courses/search-retrieval/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Reranking",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Chunk size and overlap",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Indexes at scale with HNSW",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Filters and metadata",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Measuring search with recall, MRR and NDCG",
+              "preview": false,
+              "parts": 1
+            },
+            {
+              "id": "courses/search-retrieval/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Answering from documents",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Citing sources",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Checking answers against sources",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Why grounded answers still go wrong",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/search-retrieval/13",
+              "slug": "13",
+              "number": "13",
+              "title": "Knowledge graphs and GraphRAG",
+              "preview": false,
+              "parts": 1
+            },
+            {
+              "id": "courses/search-retrieval/14",
+              "slug": "14",
+              "number": "14",
+              "title": "Capstone: a search-backed assistant",
+              "preview": false,
+              "parts": 1
+            }
+          ]
+        },
+        {
+          "id": "courses/ai-agents",
+          "slug": "ai-agents",
+          "title": "Agents",
+          "summary": "Let a model act with tools, inside limits you set.",
+          "lessons": [
+            {
+              "id": "courses/ai-agents/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Observe, decide, act",
+              "preview": false,
+              "parts": 3
+            },
+            {
+              "id": "courses/ai-agents/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Fixed workflow or open loop",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/ai-agents/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Designing tools a model can use",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/ai-agents/04",
+              "slug": "04",
+              "number": "04",
+              "title": "What an agent remembers",
+              "preview": false,
+              "parts": 5
+            },
+            {
+              "id": "courses/ai-agents/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Keeping an agent's window clean",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need the history and run state from \"What an agent remembers\"."
+            },
+            {
+              "id": "courses/ai-agents/06",
+              "slug": "06",
+              "number": "06",
+              "title": "When a tool call fails",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need \"Designing tools a model can use\", where a tool's errors go back to the model as observations."
+            },
+            {
+              "id": "courses/ai-agents/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Idempotency keys",
+              "preview": false,
+              "parts": 5
+            },
+            {
+              "id": "courses/ai-agents/08",
+              "slug": "08",
+              "number": "08",
+              "title": "Knowing when to stop",
+              "preview": false,
+              "parts": 1
+            },
+            {
+              "id": "courses/ai-agents/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Limits on what an agent may do",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the loop from \"Observe, decide, act\"."
+            },
+            {
+              "id": "courses/ai-agents/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Traces you can debug from",
+              "preview": false,
+              "parts": 5
+            },
+            {
+              "id": "courses/ai-agents/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Scoring agents",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/ai-agents/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Several agents on one task",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/ai-agents/13",
+              "slug": "13",
+              "number": "13",
+              "title": "An agent that runs experiments",
+              "preview": false,
+              "parts": 1,
+              "needs": "You need \"Keeping an agent's window clean\" and \"Limits on what an agent may do\"."
+            },
+            {
+              "id": "courses/ai-agents/14",
+              "slug": "14",
+              "number": "14",
+              "title": "The harness around a coding agent",
+              "preview": false,
+              "parts": 5
+            },
+            {
+              "id": "courses/ai-agents/15",
+              "slug": "15",
+              "number": "15",
+              "title": "MCP end to end",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/ai-agents/16",
+              "slug": "16",
+              "number": "16",
+              "title": "Voice agents",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the loop from \"Observe, decide, act\", and time to first token from \"First token and every token after\" in Inference and Serving."
+            },
+            {
+              "id": "courses/ai-agents/17",
+              "slug": "17",
+              "number": "17",
+              "title": "Long tasks across many sessions",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need run state from \"What an agent remembers\", compaction from \"Keeping an agent's window clean\" and the verification gate from \"Knowing when to stop\"."
+            },
+            {
+              "id": "courses/ai-agents/18",
+              "slug": "18",
+              "number": "18",
+              "title": "Agents that use a browser",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the loop from \"Observe, decide, act\", the tool gate from \"Limits on what an agent may do\", and injection from \"Poisoned documents and web pages\" in Production AI."
+            },
+            {
+              "id": "courses/ai-agents/19",
+              "slug": "19",
+              "number": "19",
+              "title": "Capstone: an agent with tools, traces and limits",
+              "preview": false,
+              "parts": 4
+            }
+          ]
+        },
+        {
+          "id": "courses/production-ai",
+          "slug": "production-ai",
+          "title": "Production AI",
+          "summary": "Run AI features people can depend on.",
+          "lessons": [
+            {
+              "id": "courses/production-ai/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Routing requests between models",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need to know that model calls are priced per token."
+            },
+            {
+              "id": "courses/production-ai/02",
+              "slug": "02",
+              "number": "02",
+              "title": "When the main model is down",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know what an HTTP status code is."
+            },
+            {
+              "id": "courses/production-ai/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Spending limits per user and per team",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know that calls are priced per token, as in \"Routing requests between models\"."
+            },
+            {
+              "id": "courses/production-ai/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Exact and semantic caches",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/production-ai/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Logs, metrics and traces",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/production-ai/06",
+              "slug": "06",
+              "number": "06",
+              "title": "When to page someone",
+              "preview": false,
+              "parts": 5
+            },
+            {
+              "id": "courses/production-ai/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Drift and model monitoring",
+              "preview": false,
+              "parts": 1
+            },
+            {
+              "id": "courses/production-ai/08",
+              "slug": "08",
+              "number": "08",
+              "title": "How prompt injection works",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need the ranking of system, user and tool text from \"Who outranks whom in a prompt\" in Prompting."
+            },
+            {
+              "id": "courses/production-ai/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Poisoned documents and web pages",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need \"How prompt injection works\"."
+            },
+            {
+              "id": "courses/production-ai/10",
+              "slug": "10",
+              "number": "10",
+              "title": "Defending against injection",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need \"How prompt injection works\" and \"Poisoned documents and web pages\"."
+            },
+            {
+              "id": "courses/production-ai/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Input and output filters",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need \"Defending against injection\", and \"Logistic regression\" in Classical Machine Learning helps for the last part."
+            },
+            {
+              "id": "courses/production-ai/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Canary, shadow and rollback",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/production-ai/13",
+              "slug": "13",
+              "number": "13",
+              "title": "Cheap decisions before expensive models",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/production-ai/14",
+              "slug": "14",
+              "number": "14",
+              "title": "Feature stores and training-serving skew",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need to know what a feature and a training set are."
+            },
+            {
+              "id": "courses/production-ai/15",
+              "slug": "15",
+              "number": "15",
+              "title": "Capstone: a service with routing, fallbacks and monitoring",
+              "preview": false,
+              "parts": 4
+            }
+          ]
+        },
+        {
+          "id": "courses/engineering-toolkit",
+          "slug": "engineering-toolkit",
+          "title": "Engineering Toolkit",
+          "summary": "The working basics that AI and quant teams expect you to know.",
+          "lessons": [
+            {
+              "id": "courses/engineering-toolkit/01",
+              "slug": "01",
+              "number": "01",
+              "title": "Files and folders in the shell",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need a computer and nothing else."
+            },
+            {
+              "id": "courses/engineering-toolkit/02",
+              "slug": "02",
+              "number": "02",
+              "title": "Pipes, variables and scripts",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the shell basics from \"Files and folders in the shell\"."
+            },
+            {
+              "id": "courses/engineering-toolkit/03",
+              "slug": "03",
+              "number": "03",
+              "title": "Commits and the staging area",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need the shell from \"Files and folders in the shell\"."
+            },
+            {
+              "id": "courses/engineering-toolkit/04",
+              "slug": "04",
+              "number": "04",
+              "title": "Branches, merges and conflicts",
+              "preview": false,
+              "parts": 3,
+              "needs": "You need commits, git status and git log from \"Commits and the staging area\"."
+            },
+            {
+              "id": "courses/engineering-toolkit/05",
+              "slug": "05",
+              "number": "05",
+              "title": "Rebasing, remotes and pull requests",
+              "preview": false,
+              "parts": 4,
+              "needs": "You need branches and merges from \"Branches, merges and conflicts\"."
+            },
+            {
+              "id": "courses/engineering-toolkit/06",
+              "slug": "06",
+              "number": "06",
+              "title": "Undoing things in Git",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/engineering-toolkit/07",
+              "slug": "07",
+              "number": "07",
+              "title": "Setting up a Python project",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/engineering-toolkit/08",
+              "slug": "08",
+              "number": "08",
+              "title": "SQL queries: filter, join and group",
+              "preview": false,
+              "parts": 3
+            },
+            {
+              "id": "courses/engineering-toolkit/09",
+              "slug": "09",
+              "number": "09",
+              "title": "Window functions, indexes and safe queries",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/engineering-toolkit/10",
+              "slug": "10",
+              "number": "10",
+              "title": "HTTP APIs with FastAPI",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/engineering-toolkit/11",
+              "slug": "11",
+              "number": "11",
+              "title": "Containers and deploying",
+              "preview": false,
+              "parts": 4
+            },
+            {
+              "id": "courses/engineering-toolkit/12",
+              "slug": "12",
+              "number": "12",
+              "title": "Capstone: a script becomes a deployed API",
+              "preview": false,
+              "parts": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
