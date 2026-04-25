@@ -1,0 +1,1110 @@
+{
+  "courses/classical-ml/01": [
+    {
+      "id": "listing-day",
+      "prompt": "You want to predict each flat's rent on the day it's listed. A colleague offers more columns from the agency's records. Which one can't be a feature?",
+      "correctOption": "Days the flat stayed on the market before it was let",
+      "explanation": "You only know the number of days after the flat is let. The other three values are available on listing day.",
+      "hints": {
+        "Number of bedrooms": "You can read this off the advert. Look for something nobody knows until later.",
+        "Floor area in m²": "The advert gives the area on listing day. Look for something nobody knows until later.",
+        "Distance to the city centre": "You can measure this on a map on listing day. Look for something nobody knows until later."
+      },
+      "visual": "rent-table"
+    },
+    {
+      "id": "flat-d-prediction",
+      "prompt": "Try another guess: $18 per m², $50 per bedroom and a base of $450. What does it predict for flat D, 80 m² with 2 bedrooms, which rents for $2,200?",
+      "correctOption": "$1,990, so $210 too low",
+      "explanation": "$18 × 80 + $50 × 2 + $450 = $1,990. The actual rent is $2,200, so the prediction is $210 low.",
+      "hints": {
+        "$1,990, so $210 too high": "Your sum is right. Now compare it with the real rent: $1,990 is less than $2,200.",
+        "$1,940, so $260 too low": "Close. Flat D has 2 bedrooms, so that part is $50 × 2.",
+        "$1,540, so $660 too low": "You have the area and the bedrooms. Add the base of $450 too."
+      }
+    },
+    {
+      "id": "classification",
+      "prompt": "Which of these is a classification task?",
+      "correctOption": "Decide whether a card payment is fraud",
+      "explanation": "Fraud and legitimate are categories. Price, time on the market, and electricity use are quantities.",
+      "hints": {
+        "Estimate a used car's sale price": "A price is an amount, so this predicts a number. Look for an answer that is one of a few categories.",
+        "Predict how many days a flat will stay on the market": "A count of days is a number. Look for an answer that is one of a few categories.",
+        "Forecast next month's electricity use, in kilowatt hours": "Kilowatt hours are an amount, so this predicts a number. Look for an answer that is one of a few categories."
+      }
+    },
+    {
+      "id": "unseen-listings",
+      "prompt": "A model matches every flat it was fitted on to the dollar. What does that tell you about its error on next month's listings?",
+      "correctOption": "Very little: only flats it hasn't seen can show that",
+      "explanation": "The fitted flats measure training error. Try the line and the curve on the hollow points to see how their errors change on new flats.",
+      "hints": {
+        "That the model must be a straight line": "A straight line rarely hits every point exactly. A very flexible curve can, so think about what that flexibility does on new flats.",
+        "It will be close to zero too": "The model has already seen these flats. Matching them could be memory, and next month’s flats are new.",
+        "It will be about the error of a simple rule of thumb": "Nothing here compares the model with a rule of thumb. Ask what a score on flats the model has already seen can tell you."
+      },
+      "visual": "fit-comparison"
+    },
+    {
+      "id": "spend-and-flag",
+      "prompt": "A bank wants to know how much each customer will spend next month, and then to flag customers likely to spend more than $1,000. Which kinds of task are these?",
+      "correctOption": "Regression, then classification",
+      "explanation": "The spending estimate is a number. The flag is a two-category decision about whether spending exceeds $1,000.",
+      "hints": {
+        "Both regression": "The spending amount is a number, but the flag is a yes or no.",
+        "Both classification": "The flag is a yes or no, but how much someone spends is an amount.",
+        "Classification, then regression": "Take the two jobs one at a time. The bank first wants an amount for each customer. Is that a number or a category?"
+      }
+    },
+    {
+      "id": "raise-intercept",
+      "prompt": "A model rent ≈ w₁ × area + w₂ × bedrooms + b is too low on all five flats, by $150 to $400. Which single change brings every prediction closer at once?",
+      "correctOption": "Raise b",
+      "explanation": "Adding a modest amount to b raises every prediction by the same amount. Raising b by $100 would bring all five guesses closer.",
+      "hints": {
+        "Drop flat D, the worst miss, from the table": "That hides one miss without changing any prediction. Look for something that moves all five.",
+        "Set w₂, the bedroom weight, to 0": "Taking away a positive bedroom weight lowers the predictions, and they are already too low.",
+        "Lower w₁, the area weight": "That lowers every prediction, and they are already too low."
+      }
+    },
+    {
+      "id": "extrapolation",
+      "prompt": "A rent model was fitted on flats from 30 to 120 m². Which prediction should you trust least?",
+      "correctOption": "A 400 m² penthouse",
+      "explanation": "A 400 m² flat is well outside the 30–120 m² training range. The model has no nearby examples to check whether the same pattern holds.",
+      "hints": {
+        "A 115 m² flat": "115 is near the top of the range, but still between 30 and 120. Look for a size the model has nothing close to.",
+        "A 35 m² flat": "35 is near the bottom of the range, but still between 30 and 120. Look for a size the model has nothing close to.",
+        "A 75 m² flat": "75 is in the middle of the range, where the model has examples on both sides."
+      }
+    }
+  ],
+  "courses/classical-ml/02": [
+    {
+      "id": "squared-errors",
+      "prompt": "Line P misses one flat by $300 and gets the other four exactly right. Line Q misses all five flats by $60 each. Which has the higher mean squared error?",
+      "correctOption": "P, five times higher",
+      "explanation": "P has MSE (300² + 0 + 0 + 0 + 0) ÷ 5 = 18,000. Q has MSE 60² = 3,600. Squaring makes the single large miss cost five times as much.",
+      "hints": {
+        "Neither: both miss by $300 in total": "The plain totals do match. Mean squared error squares each miss before adding, so work out 300² and then five lots of 60².",
+        "It depends on the flats' areas": "Mean squared error only needs the misses, and you have all of them. Square each one, add them up and divide by 5.",
+        "Q, because it misses every flat": "The number of misses matters less than their size once they are squared. Compare 300² with five lots of 60²."
+      }
+    },
+    {
+      "id": "gradient-step",
+      "prompt": "Start instead from w = 15 and b = 500. The residuals are 250, 150, 300, 500 and 450, and area × residual adds up to 120,500. With a learning rate of 0.0001, where does w go?",
+      "correctOption": "19.82",
+      "explanation": "The slope gradient is −2 × 120,500 ÷ 5 = −48,200. Subtract 0.0001 × (−48,200) from 15 to get 19.82.",
+      "hints": {
+        "15.00, as the step is too small to matter": "The rate is small, but the slope it multiplies is large. Work out −2 × 120,500 ÷ 5 first.",
+        "10.18": "The size of the step is right, but it goes the wrong way. The slope is negative, and you subtract it.",
+        "39.10": "This step is five times too big. The gradient is an average, so divide by the 5 flats."
+      }
+    },
+    {
+      "id": "least-squares",
+      "prompt": "Fit a line to four points: (0, 1), (1, 3), (2, 2) and (3, 6). What are the least-squares slope and intercept?",
+      "correctOption": "Slope 1.4, intercept 0.9",
+      "explanation": "The means are x̄ = 1.5 and ȳ = 3. The sum of centred products is 7 and the sum of squared x deviations is 5. The slope is 7 ÷ 5 = 1.4 and the intercept is 3 − 1.4 × 1.5 = 0.9.",
+      "hints": {
+        "Slope 7, intercept −7.5": "7 is the sum of the centred products. Divide it by the sum of the squared x gaps.",
+        "Slope 1.67, intercept 1": "That line joins the first and last points and ignores the other two. Start from the averages of all four.",
+        "Slope 1.4, intercept 3": "The slope is right, but 3 is the average of y. The line passes through (1.5, 3), so work back from there to x = 0."
+      }
+    },
+    {
+      "id": "r-squared",
+      "prompt": "On five new flats, a model's squared residuals add up to 60,000. The squared gaps of those rents from their own average add up to 50,000. What is the model's R² on them?",
+      "correctOption": "−0.2",
+      "explanation": "R² = 1 − 60,000 ÷ 50,000 = −0.2. The negative score says the model did worse than predicting the mean rent on these rows.",
+      "hints": {
+        "1.2": "That is 60,000 ÷ 50,000. R² is 1 minus that ratio.",
+        "0.83": "The division is upside down, and R² is 1 minus a ratio. Put the model’s squared residuals on top.",
+        "0.2": "This model’s squared residuals add up to more than the mean’s would. What does that say about R²?"
+      }
+    },
+    {
+      "id": "learning-rate",
+      "prompt": "You fit rent = w × area + b by gradient descent with area in m², and at a learning rate of 0.0001 the intercept b barely moves. To hurry it along, you raise the rate tenfold, to 0.001. What happens?",
+      "correctOption": "w overshoots further on every step, and the MSE explodes",
+      "explanation": "Area enters the slope gradient in square metres. The larger step makes w overshoot, and the next gradient pushes it farther to the other side.",
+      "hints": {
+        "b speeds up and w is unaffected": "Both numbers use the same learning rate, so both steps grow. Which of the two already had the larger gradient?",
+        "The same answer, ten times sooner": "That only works while each step stays short enough to land closer to the bottom. Area in m² gives w a very steep slope.",
+        "Nothing you'd notice": "Every step becomes ten times longer. Think about what that does to w, whose gradient is multiplied by areas of 40 to 100."
+      }
+    },
+    {
+      "id": "conditional-coefficient",
+      "prompt": "A rent model fitted on area and bedrooms gives 22 dollars per m² and −60 dollars per bedroom. What does the −60 tell you?",
+      "correctOption": "At the same area, one more bedroom goes with $60 less rent",
+      "explanation": "The coefficient compares flats with equal floor area. It describes an association in the fitted model and cannot establish what changing a flat would cause.",
+      "hints": {
+        "The bedrooms column has an error in it": "A negative weight can be perfectly correct here. Remember that area is in the model too.",
+        "Adding a bedroom to a flat would cut its rent by $60": "The model describes patterns among existing flats. It can’t say what building work would do to one of them.",
+        "Flats with more bedrooms rent for less": "Flats with more bedrooms are usually bigger as well, and the area weight adds rent. Think about two flats of equal size."
+      }
+    },
+    {
+      "id": "mean-point",
+      "prompt": "A least-squares line fitted to the five flats always passes through one particular point. Which?",
+      "correctOption": "(66, 1,820), the average area and the average rent",
+      "explanation": "A least-squares line fitted with an intercept has average residual zero. It therefore predicts the mean rent of $1,820 at the mean area of 66 m².",
+      "hints": {
+        "(0, 500), where it meets the rent axis": "The best line for these five flats does cross there, but that depends on this particular data. Look for a point that every least-squares line is tied to.",
+        "(40, 1,350), the first flat": "The line predicts $1,300 for flat A, so it misses this point by $50.",
+        "(100, 2,450), the largest flat": "The line predicts $2,500 for flat E, so it misses this point by $50."
+      },
+      "visual": "regression"
+    }
+  ],
+  "courses/classical-ml/03": [
+    {
+      "id": "read-two-errors",
+      "prompt": "Model P scores an MSE of 0.02 on its training rows and 0.90 on new rows. Model Q scores 0.30 and 0.32. The noise alone gives about 0.06. Which is which?",
+      "correctOption": "P overfits, Q underfits",
+      "explanation": "P fits its training rows closely and misses new ones by a lot. Q performs poorly on both sets compared with the noise floor. Those patterns point to overfitting and underfitting, respectively.",
+      "hints": {
+        "P underfits, Q overfits": "A model that overfits looks great on its own training rows and poor on new ones. Which model’s scores do that?",
+        "Both overfit": "Overfitting shows up as a wide gap between the two scores. Only one of these models has that gap.",
+        "Q is fine, because its two scores agree": "Agreement isn’t enough. Compare Q’s 0.30 with the 0.06 that noise alone would give."
+      }
+    },
+    {
+      "id": "test-set-selection",
+      "prompt": "A team tries 40 settings and keeps the one with the best score on the test set: 91%. What's the honest reading of that 91%?",
+      "correctOption": "It's likely too high: it's the best of 40 scores on the same rows, luck included",
+      "explanation": "Picking the best of 40 settings uses the test set to make a choice. The winner benefits from chance on those particular rows, so use fresh data for the final estimate.",
+      "hints": {
+        "It's what to expect on new data, since no model trained on those rows": "Training isn’t the only way to use rows up. Here they were also used to choose between 40 settings.",
+        "It's exactly right if all 40 settings scored within a point of each other": "Close scores make luck more important when you pick a winner. Think about what choosing the highest of 40 does.",
+        "It's likely too low, because test sets are smaller than training sets": "A small test set makes a score noisier in both directions. Think about which direction picking the highest score pushes it."
+      }
+    },
+    {
+      "id": "high-bias",
+      "prompt": "A model's training error and validation error are both high, and close to each other. Which change is most likely to help?",
+      "correctOption": "A more flexible model, or better features",
+      "explanation": "High, similar errors suggest the model is too limited, even on its training rows. More flexible models or better features can capture a pattern it currently misses.",
+      "hints": {
+        "Switch to a simpler model": "The model already can’t fit its own training rows. Making it simpler would make that worse.",
+        "Collect more rows of the same kind": "More rows help when there’s a gap between the two errors. Here both are high, even on rows the model has seen.",
+        "Choose settings on the test set instead": "That uses up your final check and doesn’t give the model any more to work with."
+      }
+    },
+    {
+      "id": "customer-leakage",
+      "prompt": "A churn table has one row per customer per month, a year of rows for each customer. You split the rows at random into training and test. What goes wrong?",
+      "correctOption": "The test score comes out too good, because most customers sit on both sides",
+      "explanation": "Randomly splitting monthly rows puts other months from the same customer in training. Holding out whole customers better measures how the model will do on new customers.",
+      "hints": {
+        "Nothing: a random split is fair whatever the rows are": "A random split is fair when rows are independent. Twelve rows from one customer are not.",
+        "The test score comes out too poor, because the model sees each customer less often": "Think about what the model already knows when it meets a test row from a customer it trained on.",
+        "The model can't be fitted, because customers repeat": "Fitting works fine with repeats. The problem shows up when you read the score."
+      },
+      "visual": "customer-splits"
+    },
+    {
+      "id": "high-variance",
+      "prompt": "A model's training error is 0.01 and its validation error is 0.40. Which change is most likely to help?",
+      "correctOption": "More training rows, or a simpler model",
+      "explanation": "The large gap suggests the model is fitting details that fail to generalize. More training examples or a simpler model can reduce that gap.",
+      "hints": {
+        "A more flexible model": "The model already fits its training rows almost perfectly. More flexibility tends to widen the gap.",
+        "Choosing settings on the test set": "That uses up your final check, and the gap would still be there.",
+        "Nothing, since a low training error shows the model is good": "A low training error can come from memorising. The 0.40 is the score on rows it hasn’t seen."
+      }
+    },
+    {
+      "id": "noise-floor",
+      "prompt": "The labels carry noise with a standard deviation of 0.5. A model's MSE on new rows comes out at 0.05. What's the most likely explanation?",
+      "correctOption": "A bug or a leak, since no model should beat the noise's 0.25",
+      "explanation": "With independent label noise, the expected irreducible MSE is 0.5² = 0.25. A score of 0.05 on a representative test set is a reason to check for leakage or a scoring bug.",
+      "hints": {
+        "Overfitting": "Overfitting makes the error on new rows worse. This one is surprisingly low.",
+        "An excellent model": "Even a perfect model can’t predict the noise. Square the 0.5 to see the lowest error you should expect.",
+        "Underfitting": "Underfitting makes errors high. This one is lower than the noise should allow."
+      }
+    },
+    {
+      "id": "time-split",
+      "prompt": "A model will forecast each week's sales from two years of daily rows. How should you split them?",
+      "correctOption": "Train on the earlier months, then validate and test on the latest ones",
+      "explanation": "A weekly forecast uses history to predict the future. Keep the splits in time order so the evaluation measures that same job.",
+      "hints": {
+        "At random, with a fixed seed": "A fixed seed makes the split repeatable, but the model would still train on days that come after its test days.",
+        "Stratify by day of the week": "That balances the weekdays, but the model would still train on days that come after its test days.",
+        "Test on the first months and train on the rest": "That tests the past using the future. In real use, which do you have when you make a forecast?"
+      }
+    }
+  ],
+  "courses/classical-ml/04": [
+    {
+      "id": "cancelling-weights",
+      "prompt": "A plain fit on 30 flats uses distance to the station twice: in km, and in minutes' walk at 12 per km, rounded to the minute. It gives +950 dollars per km and −81 dollars per minute of walking. What does it predict for a flat 1 km further out?",
+      "correctOption": "About $22 less: 950 − 81 × 12",
+      "explanation": "One km further adds $950 and also adds 12 minutes of walking, which takes off 81 × 12 = $972. Together that’s $22 less.",
+      "hints": {
+        "No change, since the weights cancel": "They nearly cancel, but not quite. Work out the minutes part for 12 minutes and compare it with $950.",
+        "$950 more: the km weight": "A flat 1 km further out is also 12 minutes further on foot, so the second weight counts too.",
+        "$81 less: the minutes weight": "One km is 12 minutes of walking, not one. And the km weight counts as well."
+      }
+    },
+    {
+      "id": "ridge-shrink",
+      "prompt": "A rescaled feature's plain weight is 6, fitted on 50 rows. What does scikit-learn's ridge with α = 25 give it?",
+      "correctOption": "4: 6 × 50 ÷ 75",
+      "explanation": "Ridge multiplies the weight by n ÷ (n + α) = 50 ÷ 75. That turns 6 into 4.",
+      "hints": {
+        "0, since ridge drops weak weights": "Ridge makes weights smaller but never sets one to exactly 0. Use n ÷ (n + α).",
+        "2: 6 × 25 ÷ 75": "You have the right total, 75. Check which number goes on top: the rows or α?",
+        "6, since ridge only shrinks big weights": "Ridge shrinks every weight by the same share, big or small. Use n ÷ (n + α)."
+      }
+    },
+    {
+      "id": "lasso-push",
+      "prompt": "Plain weights on rescaled, unrelated features are 5, 1.5 and −0.8. What does a lasso push of 1 leave?",
+      "correctOption": "4, 0.5 and 0",
+      "explanation": "Each weight moves 1 towards 0: 5 becomes 4 and 1.5 becomes 0.5. The last one is only 0.8 away from 0, so it stops there.",
+      "hints": {
+        "2.5, 0.75 and −0.4": "That cuts every weight by the same share, which is how ridge works. Lasso moves each one by the same amount.",
+        "4, 0.5 and −1.8": "The first two are right. For −0.8, the push goes towards 0, not away from it.",
+        "4, 0.5 and 0.2": "The first two are right. For −0.8, remember what happens when the push is bigger than the weight."
+      }
+    },
+    {
+      "id": "search-finer",
+      "prompt": "Validation R² for ridge at α = 0.1, 1, 10 and 100 is 0.41, 0.44, 0.46 and 0.39. What's your next step?",
+      "correctOption": "Search more finely around 10, say 3 to 30, then score the winner once on test rows",
+      "explanation": "α = 10 did best, but the steps were ten times apart, so something nearby may do better. The winner was picked using the validation rows, so only the test rows give a fair score.",
+      "hints": {
+        "Take α = 0.1, where training error is lowest": "Training error is always lowest with the weakest penalty. Choose α by its validation score.",
+        "Take α = 100, since a stronger penalty is always safer": "α = 100 scored worst of the four. Too strong a penalty underfits.",
+        "Take α = 10 and report 0.46 as the model's score": "It’s the best so far, but 0.46 is flattering because those rows chose it. Which rows give a fair number?"
+      }
+    },
+    {
+      "id": "two-area-columns",
+      "prompt": "Two columns hold the same flats' area, in m² and in square feet rounded to 10. A plain least-squares fit on 20 flats gives −212 dollars per m² and +21.6 dollars per square foot. What does it predict for a flat 1 m² (10.764 sq ft) bigger than another?",
+      "correctOption": "About $20 more, like a model with area alone",
+      "explanation": "A flat 1 m² bigger is also 10.764 sq ft bigger: −212 + 21.6 × 10.764 is about +$20. The wild weights add up to a sensible answer.",
+      "hints": {
+        "No difference: the two weights cancel to 0": "They mostly cancel, but not to 0. Multiply 21.6 by 10.764, then add −212.",
+        "$21.60 more": "That’s the effect of one square foot. The flat is 10.764 sq ft bigger, and the m² weight counts too.",
+        "$212 less": "That’s only the m² weight. The square-feet column goes up as well."
+      }
+    },
+    {
+      "id": "identical-columns",
+      "prompt": "Two identical columns together need a total weight of 10. Which pair does an L2 penalty prefer?",
+      "correctOption": "5 and 5",
+      "explanation": "Squared and added, 5 and 5 cost 50. The others cost 100, 250 and 500. L2 charges least when the weight is shared.",
+      "hints": {
+        "20 and −10": "Square both numbers and add them: 400 + 100 is the most expensive of the four.",
+        "10 and 0": "Square both numbers and add them: that’s 100. Can another pair do better?",
+        "−5 and 15": "Square both numbers and add them: 25 + 225. Can another pair do better?"
+      }
+    },
+    {
+      "id": "handful-matter",
+      "prompt": "You have 200 columns and suspect only a handful matter. Which penalty helps you find them?",
+      "correctOption": "L1 (lasso)",
+      "explanation": "Lasso’s push is the same size for every weight, so the weak ones reach exactly 0 and drop out. What’s left is a short list.",
+      "hints": {
+        "Neither: only more rows can show which columns matter": "More rows help, but one of the penalties does this job by itself. Which one sets weights to exactly 0?",
+        "Either, since both set weak weights to exactly 0": "Only one of them reaches exactly 0. The other’s pull fades as a weight gets small.",
+        "L2 (ridge)": "This one shrinks weak weights but keeps all 200 columns in the model."
+      }
+    },
+    {
+      "id": "income-units",
+      "prompt": "You fit ridge with income in dollars, then again with income in thousands of dollars, keeping α the same. What happens to income's effect?",
+      "correctOption": "It's shrunk much harder in thousands, where its weight is 1,000 times bigger",
+      "explanation": "Measured in thousands, income’s weight is 1,000 times bigger, so its square costs a million times more. Ridge pushes it down much harder. That’s why features are rescaled first.",
+      "hints": {
+        "Nothing: ridge doesn't depend on units": "The penalty sees the size of the weight, and the weight changes with the units.",
+        "It goes to exactly 0 in both fits": "Ridge never sets a weight to exactly 0. Think about which units give the bigger weight.",
+        "It's shrunk much harder in dollars, where the numbers are bigger": "Bigger numbers in the column mean a smaller weight. Ridge charges for the weight."
+      }
+    }
+  ],
+  "courses/classical-ml/05": [
+    {
+      "id": "customer-e",
+      "prompt": "Customer E joined 24 months ago, has opened 2 tickets and has autopay on. With the same weights and bias, what churn probability does the model give?",
+      "correctOption": "About 0.05",
+      "explanation": "The sum is −1.0 − 0.1 × 24 + 0.7 × 2 − 0.9 = −2.9. The sigmoid turns that into 1 ÷ (1 + e^2.9), which is about 0.05.",
+      "hints": {
+        "0, since the total is below 0": "A negative total gives a probability under 0.5, but never exactly 0. Put the total through the sigmoid.",
+        "About 0.95": "That would fit a total of +2.9. Check the sign of the sum.",
+        "−2.9, the total itself": "That’s the weighted sum, and a probability can’t be negative. One more step: the sigmoid."
+      }
+    },
+    {
+      "id": "three-customers",
+      "prompt": "Three customers: a churner given 0.8, a stayer given 0.1 and a stayer given 0.95. What's their log loss?",
+      "correctOption": "About 1.11",
+      "explanation": "The charges are −ln 0.8 = 0.22, −ln 0.9 = 0.11 and −ln 0.05 = 3.00. They average about 1.11, nearly all from the stayer given 0.95.",
+      "hints": {
+        "About 0.86": "It looks like the stayers were scored on their churn probability. For someone who stayed, use 1 minus it.",
+        "About 0.32": "Too low. The stayer given 0.95 was a confident mistake, and that one is expensive: −ln 0.05.",
+        "About 0.16": "Too low. The first two cost about 0.16 on average, but the third customer was a confident mistake."
+      }
+    },
+    {
+      "id": "one-more-ticket",
+      "prompt": "A customer's churn probability is 0.5. She opens one more support ticket, and the tickets weight is 0.7. What's her new probability?",
+      "correctOption": "About 0.67",
+      "explanation": "A probability of 0.5 means odds of 1. One more ticket multiplies the odds by e^0.7 = 2.01, and odds of 2.01 are 2.01 ÷ 3.01, or about 0.67.",
+      "hints": {
+        "1.0, because her odds double": "The odds do double, but doubling the odds isn’t doubling the probability. Turn the new odds back into a probability.",
+        "0.85": "Check your steps: start from odds of 1, multiply by e^0.7, then turn the odds back into a probability.",
+        "1.2, since the weight is added to the probability": "Weights add to the log-odds, not to the probability, and a probability can’t go above 1."
+      }
+    },
+    {
+      "id": "fraud-band",
+      "prompt": "A fraud model gives 2,000 payments a probability between 0.6 and 0.8, averaging 0.70. Of those, 900 were fraud. What do you conclude?",
+      "correctOption": "It overstates the risk in this band: 0.70 predicted, 45% fraud",
+      "explanation": "900 of the 2,000 payments were fraud, which is 45%. The model said 70%, so in this band it says the risk is higher than it is.",
+      "hints": {
+        "It's calibrated: every payment in the band is above 0.5": "Calibrated means the predictions match what happened. Compare 0.70 with 900 out of 2,000.",
+        "It understates the risk, since 900 is a lot of fraud": "900 sounds like a lot, but compare it with what the model predicted: 70% of 2,000 is 1,400.",
+        "It's calibrated, as long as it ranks frauds above good payments": "A good ranking doesn’t make the numbers true. Compare 0.70 with 900 out of 2,000."
+      }
+    },
+    {
+      "id": "sum-of-zero",
+      "prompt": "Customer C's weighted sum, bias included, comes to exactly 0. What churn probability does the model give?",
+      "correctOption": "0.5, an even chance",
+      "explanation": "The sigmoid of 0 is 1 ÷ (1 + e^0) = 1 ÷ 2. A total of 0 means churning and staying are equally likely.",
+      "hints": {
+        "1, since nothing says they'll stay": "A total of 0 doesn’t lean towards churning. Put 0 into 1 ÷ (1 + e^(−z)).",
+        "0, since nothing pushes either way": "The total is 0, but the total isn’t the probability. Put 0 into 1 ÷ (1 + e^(−z)).",
+        "It depends on the bias, which isn't given": "The question says the bias is already in the total. Put 0 into 1 ÷ (1 + e^(−z))."
+      }
+    },
+    {
+      "id": "balanced-weights",
+      "prompt": "You retrain with class_weight=\"balanced\", which makes each churner count about seven and a half times as much as each stayer. The average predicted churn probability jumps from 0.12 to 0.39, while the real churn rate is still 12%. What happened?",
+      "correctOption": "The probabilities are no longer calibrated: they overstate everyone's risk",
+      "explanation": "Counting each churner about 7.5 times makes churn look far more common than it is. The average prediction is 39% while 12% really leave, so the numbers no longer mean what they say.",
+      "hints": {
+        "Logistic regression can't model a 12% rate": "The plain model averaged 0.12 without trouble. Think about what the extra weight does to the probabilities.",
+        "The data changed when the weights did": "The customers are the same. Only how much each one counts in the fitting changed.",
+        "The model got much better at finding churners": "Higher numbers aren’t better ones. Compare the average prediction with the real churn rate."
+      }
+    },
+    {
+      "id": "confident-mistake",
+      "prompt": "Customer D stayed. Model P gave her a churn probability of 0.6, model Q gave 0.99. How do their log losses on her compare?",
+      "correctOption": "Q's is about five times P's: 4.61 against 0.92",
+      "explanation": "She stayed, so P gave what happened 0.4 and Q gave it 0.01. −ln 0.4 = 0.92 and −ln 0.01 = 4.61.",
+      "hints": {
+        "Q's is infinite": "It would be infinite only if Q had said exactly 1. Work out −ln of what each model gave to staying.",
+        "Q's is a little higher, since 0.99 and 0.6 are both wrong": "Both are wrong, but log loss charges far more for being sure and wrong. Work out −ln of what each gave to staying.",
+        "They're equal: both were on the wrong side of 0.5": "Log loss looks at how sure each model was, not only which side of 0.5 it fell on."
+      }
+    },
+    {
+      "id": "autopay-weight",
+      "prompt": "Your model gives autopay a weight of −0.9. A product manager reads it as \"turning on autopay cuts a customer's churn probability by 0.9\". What's the right reading?",
+      "correctOption": "Customers with autopay on have 0.41 times the odds of churning of otherwise alike customers without it, which doesn't prove autopay is the cause",
+      "explanation": "e^(−0.9) = 0.41, so the odds are multiplied by 0.41. People who choose autopay may differ in other ways too, so this doesn’t show that turning it on keeps anyone.",
+      "hints": {
+        "Turning autopay on cuts the churn probability by 59%": "The 59% is close, but it’s the odds that fall by 59%, not the probability. And is it a cause?",
+        "Turning autopay on cuts the churn probability by 90 points": "A weight changes the log-odds, not the probability directly. Work out e^(−0.9).",
+        "Nothing: logistic regression weights can't be read": "They can be read, through the odds. Work out e^(−0.9)."
+      }
+    }
+  ],
+  "courses/classical-ml/06": [
+    {
+      "id": "fraud-matrix",
+      "prompt": "On 2,000 payments, 20 of them fraud, scikit-learn's confusion_matrix prints [[1945, 35], [5, 15]]. How many frauds were caught, and what's the accuracy?",
+      "correctOption": "15 caught; 98%, below the 99% of never flagging",
+      "explanation": "scikit-learn’s table reads [[TN, FP], [FN, TP]], so 15 frauds were caught. Accuracy is (1,945 + 15) ÷ 2,000 = 98%. Never flagging anything would score 99%.",
+      "hints": {
+        "1,945 caught; 98%": "The top-left box is good payments left alone. The frauds that were caught are in the bottom right.",
+        "15 caught; 99.75%": "15 caught is right. For accuracy, add the two right-answer boxes and divide by 2,000.",
+        "35 caught; 99%": "35 is the number of good payments flagged by mistake. The frauds are in the bottom row."
+      }
+    },
+    {
+      "id": "forty-flags",
+      "prompt": "A model flags 40 cases, 30 of them right, and there are 50 real positives. What are precision, recall and F1?",
+      "correctOption": "0.75, 0.60 and 0.67",
+      "explanation": "Precision is 30 ÷ 40 = 0.75 and recall is 30 ÷ 50 = 0.60. F1 is 2 × 0.75 × 0.60 ÷ 1.35, or about 0.67.",
+      "hints": {
+        "0.75, 0.80 and 0.77": "Precision is right. For recall, divide the 30 it found by the 50 real positives.",
+        "0.75, 0.60 and 0.675": "Precision and recall are right. F1 isn’t their plain average: use 2 × P × R ÷ (P + R).",
+        "0.60, 0.75 and 0.67": "Precision divides by what was flagged, and recall by what was really positive. Which of those is 40 here?"
+      }
+    },
+    {
+      "id": "six-pairs",
+      "prompt": "Two positives score 0.8 and 0.3; three negatives score 0.6, 0.4 and 0.2. What's the AUC?",
+      "correctOption": "0.67: 4 of the 6 pairs are in order",
+      "explanation": "There are 2 × 3 = 6 pairs. The 0.8 beats all three negatives and the 0.3 beats only the 0.2. That’s 4 ÷ 6, or about 0.67.",
+      "hints": {
+        "0.8, the top score": "AUC doesn’t use the scores themselves, only who beats whom. Compare each positive with each negative.",
+        "0.33: 2 of the 6 pairs are out of order": "2 of the 6 pairs are out of order, that’s right. AUC is the share in the right order.",
+        "0.5: one positive is above 0.5 and one below": "AUC doesn’t use a 0.5 cut. Compare each positive with each negative and count the wins."
+      }
+    },
+    {
+      "id": "ten-and-ninety",
+      "prompt": "A false alarm costs $10 and a missed churner $90, and the model's probabilities are calibrated. Above what churn probability should you flag a customer?",
+      "correctOption": "0.1",
+      "explanation": "Flag when p is above the false-alarm cost divided by both costs: 10 ÷ (10 + 90). Misses cost nine times as much, so it pays to flag early.",
+      "hints": {
+        "0.9": "That puts the miss cost on top. It would mean flagging hardly anyone, though a miss is the expensive mistake.",
+        "0.5": "0.5 is right only when both mistakes cost the same. Here a miss costs nine times as much.",
+        "0.01": "The right direction, but too low. Divide the false-alarm cost by the two costs added together."
+      }
+    },
+    {
+      "id": "more-use",
+      "prompt": "On 1,000 customers with 50 churners, model M scores 94% accuracy and catches 35 of the 50. The rule \"nobody churns\" scores 95%. Which is more use to a retention team?",
+      "correctOption": "Model M: it finds 35 of the 50 leavers, which accuracy hides",
+      "explanation": "The team needs to know who’s leaving. The rule finds nobody. M finds 35 of the 50, and gives up one point of accuracy to do it.",
+      "hints": {
+        "The rule: it has the higher accuracy": "It’s right more often only because most people stay. How many leavers does it find?",
+        "Neither, since anything under 95% shows no skill": "When few people churn, accuracy says little about skill. Count the leavers each one finds.",
+        "They're equal, because one point of accuracy is noise": "Set accuracy aside and count the leavers each one finds."
+      }
+    },
+    {
+      "id": "lower-threshold",
+      "prompt": "You lower a classifier's threshold, so it flags more customers. What usually happens?",
+      "correctOption": "Recall rises, and precision usually falls",
+      "explanation": "Everyone flagged before is still flagged, plus more, so the share of real positives found can only go up. The extra flags are ones the model was less sure of, so more of them are wrong.",
+      "hints": {
+        "Precision and recall both fall": "Flagging more customers can’t lose any you had already found. What does that do to recall?",
+        "Precision and recall both rise": "Recall does go up. But the extra flags are customers the model was less sure about.",
+        "Precision rises and recall falls": "Everyone flagged before is still flagged, plus more. Can the share of real ones you find go down?"
+      }
+    },
+    {
+      "id": "auc-meaning",
+      "prompt": "A churn model's AUC is 0.80. What does that mean?",
+      "correctOption": "Pick a churner and a stayer at random: 80% of the time the churner has the higher score",
+      "explanation": "AUC measures ranking. It’s the chance that a random churner gets a higher score than a random stayer.",
+      "hints": {
+        "It catches 80% of churners at the 0.5 threshold": "That’s recall at one threshold. AUC covers every threshold at once.",
+        "80% of the customers it flags will churn": "That’s precision. AUC is about the order of the scores, not the flags.",
+        "80% of its predictions are right": "That’s accuracy. AUC is about the order of the scores."
+      }
+    },
+    {
+      "id": "rare-fraud",
+      "prompt": "A fraud model runs on 100,000 payments, 100 of them fraud. At its threshold it catches 90% of frauds and falsely flags 1% of good payments, and its ROC AUC is 0.97. About how many of its flags are fraud?",
+      "correctOption": "About 1 in 12: 90 frauds among 1,089 flags",
+      "explanation": "It catches 90 of the 100 frauds. 1% of the 99,900 good payments is 999 false alarms. So 90 of the 1,089 flags are fraud, about 8%.",
+      "hints": {
+        "About 99%, since only 1% of good payments are flagged": "1% sounds small, but it’s 1% of 99,900 payments. How many false alarms is that?",
+        "About 90%, its recall": "Recall says how many frauds it found, not how many flags are right. Count the false alarms.",
+        "About 97%, its AUC": "AUC is about ranking, not the share of flags that are right. Count the false alarms."
+      }
+    }
+  ],
+  "courses/classical-ml/07": [
+    {
+      "id": "four-folds",
+      "prompt": "You cut 600 rows into four folds of 150. The four rounds get 138, 141, 135 and 144 right. What's the cross-validation accuracy?",
+      "correctOption": "0.93: 558 of 600",
+      "explanation": "The rounds got 138 + 141 + 135 + 144 = 558 right, and together they scored all 600 rows once. 558 ÷ 600 = 0.93.",
+      "hints": {
+        "0.92, the first round": "That’s one round out of four. Use all of them, so every row counts once.",
+        "0.96, the best round": "The best round is partly luck. Use all four.",
+        "0.90, the worst round, to be safe": "The worst round is partly bad luck. Use all four."
+      }
+    },
+    {
+      "id": "grid-fits",
+      "prompt": "You grid-search 4 values of one setting and 5 of another with 5-fold cross-validation, and then refit the winner on all the training data. How many fits is that?",
+      "correctOption": "101",
+      "explanation": "There are 4 × 5 = 20 combinations. Each is fitted 5 times, which is 100 fits, and the winner is fitted once more on all the training data.",
+      "hints": {
+        "20": "That’s the number of combinations. How many times is each one fitted?",
+        "25": "Count the combinations first: 4 × 5. Then each one is fitted once per fold.",
+        "100": "Nearly. The question says the winner gets refitted at the end."
+      }
+    },
+    {
+      "id": "best-of-200",
+      "prompt": "You tried 200 settings with 5-fold cross-validation, and the best scored 91.2%. What should you expect on fresh data?",
+      "correctOption": "Somewhat below 91.2%: the best of 200 is partly luck",
+      "explanation": "The highest of 200 scores belongs to a good setting that was also lucky on these folds. The luck doesn’t carry over to new rows.",
+      "hints": {
+        "91.2%: cross-validation already used every row": "Using every row doesn’t help here, because the same rows also chose the winner.",
+        "Above 91.2%, since the final model trains on more rows": "More rows can help a little. Think about what picking the highest of 200 scores does.",
+        "Exactly the average of the 200 scores": "The winner is probably better than average. The question is how much of its lead was luck."
+      }
+    },
+    {
+      "id": "two-splits",
+      "prompt": "Two settings of a model score 97.4% and 96.5%, each on its own random validation split of 114 rows. What can you conclude?",
+      "correctOption": "Very little: that's one row, and splits alone can move a score by several points",
+      "explanation": "On 114 rows, 0.9 points is one row. The same model moved from 95.6% to 99.1% just by changing the split, so this gap says very little.",
+      "hints": {
+        "The second is better, since its split was harder": "Nothing here tells you which split was harder. How many rows does the gap come to?",
+        "That they are the same setting": "Similar scores don’t make them the same setting. How many rows does the gap come to?",
+        "The first is better, by 0.9 points": "One row out of 114 is about 0.9 points. Is one row enough to decide?"
+      }
+    },
+    {
+      "id": "twenty-five-fits",
+      "prompt": "You can afford 25 fits per fold to tune two settings. You expect one of them to matter much more than the other, but not which. What should you run?",
+      "correctOption": "25 random draws, which try 25 values of each setting",
+      "explanation": "Each random draw uses a fresh value of both settings, so whichever one matters gets 25 tries. A 5 × 5 grid would give it only 5.",
+      "hints": {
+        "A 25 × 1 grid on the first setting": "That’s fine if the first setting is the one that matters, but you don’t know which it is.",
+        "Nothing: 25 fits is too few to search": "25 is enough to learn something, if each fit tries something new.",
+        "A 5 × 5 grid, which tries every pair": "Count how many different values of the important setting this tries."
+      }
+    },
+    {
+      "id": "nested-fits",
+      "prompt": "Nested cross-validation runs 5 outer folds around a grid of 6 values of C with 5 inner folds, and each search refits its winner. How many fits is that?",
+      "correctOption": "155",
+      "explanation": "One search costs 6 × 5 + 1 = 31 fits, counting the refit. It runs once for each of the 5 outer folds: 5 × 31.",
+      "hints": {
+        "30": "That’s one search without its refit. Add the refit, then count how many times the search runs.",
+        "31": "That’s one search. How many times does the whole search run?",
+        "150": "Nearly. Each of the 5 searches also refits its winner once."
+      }
+    },
+    {
+      "id": "reported-best",
+      "prompt": "A teammate standardises all 569 tumour rows, runs a grid search over 40 settings with five folds on all of them, and reports the best fold average, 0.991, as the model's accuracy. What's wrong?",
+      "correctOption": "0.991 is the best of 40 scores on rows used to choose, and the scaler saw every row; keep a test set or nest the search, with the scaler in the pipeline",
+      "explanation": "Two things flatter the score. The same folds picked the winner from 40 settings, and the scaler learned from rows that were later scored. Rows kept out of both give an honest number.",
+      "hints": {
+        "Five folds are too few; ten would make 0.991 honest": "More folds wouldn’t help. The same rows would still choose the winner and score it.",
+        "Nothing: cross-validation already scored every row": "Every row was scored, but those scores also chose the winner. Think about the scaler too.",
+        "Only the scaler; the search's best score is fair": "The scaler is one problem. The best of 40 scores is another."
+      }
+    }
+  ],
+  "courses/classical-ml/08": [
+    {
+      "id": "two-year-customer",
+      "prompt": "Using the tree above, what does it predict for a customer of 24 months with a $110 monthly bill?",
+      "correctOption": "Stays: about 20% of customers like them churned",
+      "explanation": "24 is more than 17.5, so the next question is “months ≤ 30.5?”, and the answer is yes. 110 of the 546 customers in that leaf churned, about 20%.",
+      "hints": {
+        "Nothing: no training customer had exactly those values": "A tree doesn’t need an exact match. Follow the questions, starting with months.",
+        "Churns, with probability 65%": "That leaf is for newer customers with bigger bills. Is 24 months 17.5 or less?",
+        "Churns, because the bill is over $60.78": "The bill question is only asked on the newer customers’ side. Which way does 24 months go?"
+      }
+    },
+    {
+      "id": "split-x-or-y",
+      "prompt": "40 customers, 20 churned. Split X: 4 customers who all churned, and 36 with 16 churned. Split Y: two groups of 20, with 15 and 5 churned. Which split does the tree take?",
+      "correctOption": "Y: weighted Gini 0.375, against 0.444 for X",
+      "explanation": "Y’s sides both score 1 − 0.75² − 0.25² = 0.375. X’s pure side holds only 4 of the 40 customers, so its weighted score is 36/40 × 0.494 = 0.444. Lower is better.",
+      "hints": {
+        "X: one side is pure, with Gini 0": "One side is pure, but it holds only 4 customers. Weight each side by its size.",
+        "X: its two sides average (0 + 0.494) ÷ 2 = 0.247": "That’s a plain average. The bigger side should count for more.",
+        "Neither, since both leave mixed groups": "A split doesn’t have to be perfect. The tree takes the one with the lowest weighted Gini."
+      }
+    },
+    {
+      "id": "which-depth",
+      "prompt": "A tree scores train 0.84 and validation 0.82 at depth 3, 0.95 and 0.80 at depth 8, and 1.00 and 0.76 with no limit. Which do you keep?",
+      "correctOption": "Depth 3, the best on validation, then score it once on test rows",
+      "explanation": "Depth 3 has the best validation score, 0.82. That score helped choose it, so the number to report comes from test rows.",
+      "hints": {
+        "Depth 3, and report 0.82 as its accuracy": "Right depth. But 0.82 helped make the choice, so which rows give a fair number?",
+        "Depth 8: a balance of the two": "Its validation score is lower than depth 3’s, and the gap to its training score is wide.",
+        "No limit: the best training score": "A perfect training score is a warning sign for a tree. Look at the validation scores."
+      }
+    },
+    {
+      "id": "biggest-flat",
+      "prompt": "A regression tree predicts monthly rent from floor area. The biggest flat in its training data was 110 m². What does it predict for a 200 m² flat?",
+      "correctOption": "The same as for the largest flats it saw: their leaf's average",
+      "explanation": "200 m² answers every question the way the largest training flats did, so it lands in their leaf. A tree can’t go past the values it has seen.",
+      "hints": {
+        "Roughly double the rent of a 100 m² flat": "A straight line might say something like that. A tree’s answer is always an average of training rows.",
+        "An error, because 200 is outside the training range": "A tree doesn’t refuse. 200 m² still gets an answer to every question on its path.",
+        "The average rent of all the training flats": "Only the flats in one leaf are averaged. Which leaf would 200 m² reach?"
+      }
+    },
+    {
+      "id": "everyone-stayed",
+      "prompt": "A group holds 30 customers, and every one of them stayed. What's its Gini impurity?",
+      "correctOption": "0",
+      "explanation": "1 − 1² − 0² = 0. Any two customers drawn from this group have the same label, so it’s pure.",
+      "hints": {
+        "1": "Gini measures how mixed a group is. How mixed is this one?",
+        "0.5": "That’s an even mix of two classes. Here everyone has the same label.",
+        "It depends on how many customers there are": "Gini uses shares, not counts. What share of this group stayed?"
+      }
+    },
+    {
+      "id": "dollars-to-cents",
+      "prompt": "You rescale the bill column from dollars to cents before refitting the tree. What changes?",
+      "correctOption": "Only the threshold's number: $60.78 becomes 6,078 cents, and every prediction stays the same",
+      "explanation": "A split only asks whether a value is above or below a cut. Multiplying every bill by 100 keeps the order, so the same customers go each way.",
+      "hints": {
+        "The tree asks about the bill more often, since its numbers are bigger": "The size of the numbers doesn’t matter to a split. Only their order does.",
+        "The tree ignores the bill, since its numbers are too big to split": "A tree can split numbers of any size. What does a split ask about a value?",
+        "Every prediction changes, as with a penalised linear model": "A penalised linear model cares about units because of its weights. A tree has no weights."
+      }
+    },
+    {
+      "id": "no-limit",
+      "prompt": "A tree with no depth limit reaches 100% training accuracy on a churn table. What do you expect on new customers?",
+      "correctOption": "Possibly worse than a shallow tree, and not far above saying \"stays\" to everyone",
+      "explanation": "With no limit, each leaf memorises a few training rows, noise included. In the lesson, that tree got 100% in training and 74.1% on other customers, just above the 73.4% from saying “stays” to everyone.",
+      "hints": {
+        "A little below 100%, as with any model": "The gap can be wide. Remember how the lesson’s unlimited tree did on the other 2,000 customers.",
+        "Better than any shallower tree, because it uses more of the data": "It uses more questions, but many of them fit noise. Compare depth 4 with no limit in the lesson.",
+        "Close to 100%, since it has learned every pattern": "It has learned its training rows by heart, noise included. New customers have different noise."
+      }
+    },
+    {
+      "id": "first-question-changed",
+      "prompt": "You refit a depth-4 churn tree on a different random half of the same data, and its first question changes from months to tickets. Test accuracy barely moves. What does that tell you?",
+      "correctOption": "Trees are unstable: a few different rows can change the top split and everything below it, so don't read one tree's structure as fact",
+      "explanation": "Two questions can be nearly as good as each other, and a few rows decide which wins. Everything below then changes too. Similar accuracy means both trees are reasonable.",
+      "hints": {
+        "The data has a bug, since a tree should give the same structure every time": "Different structures from different rows are normal for trees. It isn’t a bug in the data.",
+        "Months and tickets are the same feature": "They’re different columns that happen to split these customers about as well.",
+        "The first fit was wrong and the second is right": "Accuracy barely moved, so neither is better. What does that say about reading one tree’s structure?"
+      }
+    }
+  ],
+  "courses/classical-ml/09": [
+    {
+      "id": "bootstrap-thousand",
+      "prompt": "You draw a bootstrap sample of 1,000 rows from a table of 1,000 customers. About how many different customers does it contain?",
+      "correctOption": "About 632",
+      "explanation": "Each customer is missed with chance (1 − 1/1,000)^1,000, about 0.368. So about 63.2% of them get in.",
+      "hints": {
+        "All 1,000": "Rows are put back after each draw, so some customers repeat. That leaves others out.",
+        "About 500": "A bit low. Work out the chance that one customer is missed 1,000 times in a row.",
+        "About 900": "Too high. About a third of the customers are left out."
+      }
+    },
+    {
+      "id": "four-hundred-trees",
+      "prompt": "One tree's guess has a spread of 0.20. You average 400 trees whose mistakes have correlation 0.25. About what spread does the average have?",
+      "correctOption": "About 0.10",
+      "explanation": "The spread is √(0.25 × 0.04 + 0.75 × 0.04 ÷ 400), about √0.01. The part the trees share never averages away.",
+      "hints": {
+        "0.20: averaging changes nothing": "Averaging does help with the mistakes the trees don’t share. Use the formula with ρ = 0.25.",
+        "0.01: 0.20 ÷ √400": "That would need trees whose mistakes are unrelated. These have correlation 0.25.",
+        "0.05: 0.25 × 0.20": "The correlation multiplies the spread squared. Square 0.20 first, and take the root at the end."
+      }
+    },
+    {
+      "id": "one-round",
+      "prompt": "Three flats rent for $1,000, $1,200 and $1,700, so boosting starts every flat at $1,300. The first stump gives the $1,700 flat +400 and the other two −200. With a learning rate of 0.1, what's the $1,700 flat's prediction after one round?",
+      "correctOption": "$1,340",
+      "explanation": "The prediction moves a tenth of the stump’s answer: $1,300 + 0.1 × $400.",
+      "hints": {
+        "$1,700": "That adds all of the stump’s answer. The learning rate says to add only a tenth.",
+        "$1,304": "Check the size of the step: a tenth of $400.",
+        "$1,280": "That’s the step for the other two flats: a tenth of −$200."
+      }
+    },
+    {
+      "id": "shuffled-columns",
+      "prompt": "A churn model's test AUC is 0.85. Shuffling months on the test rows gives 0.79, shuffling signup_day gives 0.85 and shuffling bill gives 0.84. By impurity, signup_day ranks first. Which column does the model rely on most?",
+      "correctOption": "months: shuffling it costs 0.06 AUC",
+      "explanation": "Scrambling months loses 0.06 of AUC. Scrambling bill loses 0.01 and scrambling signup_day loses nothing.",
+      "hints": {
+        "signup_day: after shuffling, its score stays highest": "If the score stays high after shuffling, the model didn’t need that column.",
+        "None of them, since every AUC stays above 0.5": "It isn’t about 0.5. Compare how far the score falls from 0.85 for each column.",
+        "signup_day, since impurity ranks it first": "Impurity can give credit for splits that only fit noise. Look at what shuffling costs."
+      }
+    },
+    {
+      "id": "more-rounds",
+      "prompt": "In a forest, adding trees past a few hundred barely changes the score. What happens as you keep adding rounds to gradient boosting?",
+      "correctOption": "It keeps fitting the training rows more closely, and past some point it gets worse on new rows",
+      "explanation": "Boosted trees are added, not averaged, and each one fits what’s left in the training rows. In the end that’s mostly noise, so rounds are chosen with held-out rows.",
+      "hints": {
+        "It stops by itself once the training error reaches zero": "Nothing stops it by itself at that point. What is each new tree fitted to by then?",
+        "It levels off and stays there, like a forest": "A forest averages its trees. Boosting adds them up. What does that change?",
+        "It keeps improving on new rows for as long as you go on": "On training rows, yes. Think about what later trees are fitted to once the real pattern is used up."
+      }
+    },
+    {
+      "id": "steadier-average",
+      "prompt": "You already have 100 trees with correlation 0.5. What steadies their average more?",
+      "correctOption": "Making the trees less alike",
+      "explanation": "At 100 trees, nearly all the wobble left is the part the trees share. Only less alike trees shrink that.",
+      "hints": {
+        "Growing 1,000 trees instead of 100": "More trees shrink only the part they don’t share, and at 100 that’s already tiny.",
+        "Making each tree deeper": "Deeper trees wobble more by themselves, and they’d still share their mistakes.",
+        "Training every tree on the full table": "That would make the trees more alike, so they’d share even more of their mistakes."
+      }
+    },
+    {
+      "id": "bill-twice",
+      "prompt": "Your table has both bill and bill_with_tax, which carry the same information. What will permutation importance tend to show for them?",
+      "correctOption": "Both low, because shuffling one leaves the other to carry the same information",
+      "explanation": "When one is scrambled, the model can still read the bill from the other, so the score hardly drops. Shuffle them together to see what the bill is worth.",
+      "hints": {
+        "Exactly half of the bill's importance each": "Importance isn’t shared out neatly. What can the model still use when one of them is scrambled?",
+        "An error, because the columns are correlated": "Nothing breaks. The score still gets measured, but what can the model still use?",
+        "Both high, since both matter": "The bill matters, but the test scrambles one column at a time. What’s left to use?"
+      }
+    },
+    {
+      "id": "halved-rate",
+      "prompt": "You halve a boosted model's learning rate and keep the number of rounds the same. What's the most likely result?",
+      "correctOption": "It underfits: the sum hasn't had enough rounds to get there, so you also need about twice as many rounds",
+      "explanation": "Each tree now adds half as much, so the same number of rounds covers about half the distance. A smaller learning rate needs more rounds.",
+      "hints": {
+        "The same model, trained faster": "The number of trees is the same, so it takes about as long. But each tree now adds less.",
+        "It overfits more than before": "Smaller steps move more slowly towards the training rows, not faster.",
+        "Nothing changes; the learning rate only matters for neural networks": "Boosting uses a learning rate too: it’s how much of each new tree gets added."
+      }
+    }
+  ],
+  "courses/classical-ml/10": [
+    {
+      "id": "closer-to-d",
+      "prompt": "Customer D pays $40 and filed 1 ticket. E pays $48 and filed 1; F pays $41 and filed 3. Bills spread $20 and tickets 1. After scaling, who is closer to D?",
+      "correctOption": "E: 0.40, against 2.00 for F",
+      "explanation": "E’s bill is $8 away, and 8 ÷ 20 = 0.40. F’s is only $1 away, but two tickets is 2 whole spreads. After scaling, E is five times closer.",
+      "hints": {
+        "F: 0.05, against 0.40 for E": "F’s $1 gap is small, but F also filed two more tickets. Divide that gap by its spread too.",
+        "F: 2.24, against 8.0 for E": "Those are the distances before scaling. Divide each gap by its column’s spread first.",
+        "They tie, since each differs from D in one column": "Check F again. Both its bill and its tickets differ from D’s."
+      }
+    },
+    {
+      "id": "country-codes",
+      "prompt": "You encode country as 1 to 5 and fit logistic regression. Which statement is true?",
+      "correctOption": "The model treats the codes as amounts, so it assumes an order and equal steps between countries that don't exist",
+      "explanation": "One weight times a code puts the countries on a line in the order you numbered them, with equal gaps. Churn by country doesn’t follow that line.",
+      "hints": {
+        "It's fine as long as you standardise the codes first": "Standardising moves and stretches the codes, but they’re still on one line in the same order.",
+        "The model still learns a separate effect for each country": "There’s only one column, so there’s only one weight. How many effects can that hold?",
+        "It only causes trouble for decision trees": "A linear model has the bigger problem. What does one weight times a code assume?"
+      }
+    },
+    {
+      "id": "blank-rows",
+      "prompt": "A column's known values are 1, 4, 6, 9 and 60, and three rows are blank. What should the blanks get?",
+      "correctOption": "6, with a flag of 1",
+      "explanation": "The known values in order are 1, 4, 6, 9 and 60, so the median is 6 and the 60 can’t drag it. The flag tells the model which rows were filled.",
+      "hints": {
+        "16, the mean": "That sum is right, but the 60 pulls the mean up. Which middle value ignores it?",
+        "0, since nothing was recorded": "Blank means unknown, not zero. Fill with something typical, and record that you did.",
+        "Nothing: drop the three rows": "That throws away three customers, and being blank may mean something."
+      }
+    },
+    {
+      "id": "tonight-95",
+      "prompt": "A fitted pipeline's scaler stored a mean bill of $65 and a spread of $30. Tonight's new customers average $95. What does it pass on for a new customer paying $95?",
+      "correctOption": "1.0",
+      "explanation": "The scaler uses what it learned in training: (95 − 65) ÷ 30. Tonight’s average plays no part.",
+      "hints": {
+        "0, since $95 is tonight's average": "Fitting the scaler again on new rows would change what every number means. Use the stored mean.",
+        "95: new rows aren't scaled": "Every row goes through the same steps as the training rows did.",
+        "3.17: 95 ÷ 30": "You divided by the right spread. First subtract the stored mean."
+      }
+    },
+    {
+      "id": "new-zealand",
+      "prompt": "Your one-hot encoder was fitted on five countries with handle_unknown=\"ignore\". A customer from New Zealand arrives. What does the model see in the country columns?",
+      "correctOption": "Five zeros",
+      "explanation": "None of the five columns it learned stands for New Zealand, and “ignore” means it doesn’t raise an error. So every country column is 0.",
+      "hints": {
+        "A new sixth column set to 1": "The columns were fixed when the encoder was fitted. It can’t add one later.",
+        "Nothing, because the model refuses to predict": "That’s what would happen without handle_unknown=\"ignore\".",
+        "The most common country's column set to 1": "It doesn’t guess a country. What does each of the five columns ask about this customer?"
+      }
+    },
+    {
+      "id": "cents-again",
+      "prompt": "You change the bill column from dollars to cents and refit each model with the same settings. Whose predictions stay exactly the same?",
+      "correctOption": "A decision tree",
+      "explanation": "A tree only asks whether a value is above or below a cut, so new units just move the cut. The penalty and the distances both depend on the size of the numbers.",
+      "hints": {
+        "Logistic regression with its default L2 penalty": "Its penalty charges for the size of each weight, and the weight changes with the units.",
+        "All three, since units never matter": "Units matter wherever distances or weights are measured. Which model only looks at order?",
+        "k-means clustering": "k-means measures distance, so a column with bigger numbers counts for more."
+      }
+    },
+    {
+      "id": "no-flag",
+      "prompt": "Customers who never logged in churn at twice the usual rate. You fill their blank idle days with the median, 5, and add no flag. What does a linear model learn about them?",
+      "correctOption": "Nothing special: they look like typical customers with 5 idle days, so their extra risk ends up as unexplained noise",
+      "explanation": "After filling, their rows look the same as real 5-day rows, so the model can’t tell them apart. A flag column would give it a way to learn their extra risk.",
+      "hints": {
+        "That idle days don't matter at all": "It can still learn from everyone else’s idle days. What can it tell about the filled rows?",
+        "That they churn twice as often, from the filled value": "The filled value is 5, the same as many ordinary customers. How would it spot them?",
+        "Nothing, because it can't fit while the column has blanks": "The blanks are gone, so it fits without trouble. That’s why the problem is easy to miss."
+      }
+    },
+    {
+      "id": "scaler-first",
+      "prompt": "A teammate fits the scaler on the whole table, then splits off test rows, and gets a slightly higher test score than your pipeline does. Why shouldn't you trust that small gain?",
+      "correctOption": "The scaler saw the test rows when it was fitted, so they're no longer unseen, and the gain may be a small leak",
+      "explanation": "The scaler’s mean and spread were partly set by the test rows. The effect is usually small, but so is the gain, so you can’t tell the two apart.",
+      "hints": {
+        "Scaling before the split is standard and always safe": "Plenty of people do it, but the scaler learns from every row it’s fitted on.",
+        "Scalers should be fitted on the test rows only": "Not the test rows: a step should learn only from training rows.",
+        "Small gains are never real": "Small gains can be real. What makes this one doubtful is when the scaler was fitted."
+      }
+    }
+  ],
+  "courses/classical-ml/11": [
+    {
+      "id": "which-leaks",
+      "prompt": "A churn table has these columns. Which one most likely leaks the label?",
+      "correctOption": "Number of logins in the 30 days after the prediction date",
+      "explanation": "You can’t know it on the prediction date. And people who cancel stop logging in, so it gives away the answer.",
+      "hints": {
+        "Autopay on or off on the prediction date": "You’d know this on the day you predict. Look for a column that’s filled in later.",
+        "Plan on the prediction date": "You’d know this on the day you predict. Look for a column that’s filled in later.",
+        "Months as a customer on the prediction date": "This comes from the sign-up date, so you’d know it. Look for a column that’s filled in later."
+      }
+    },
+    {
+      "id": "fifty-columns",
+      "prompt": "You choose the 50 most useful columns with a model fitted on all rows, then tune and score a classifier on those columns with cross-validation. What's wrong?",
+      "correctOption": "The test folds helped choose the columns, so the cross-validated score is too high",
+      "explanation": "The columns were picked using every row, including the ones each fold later scores on. Their luck is built in, so the score comes out too high.",
+      "hints": {
+        "The selection should have been made on the test rows only": "Test rows should never choose the columns. Each fold should pick from its own training rows.",
+        "You should have chosen 20 columns, not 50": "The number isn’t the problem. Which rows were used to make the choice?",
+        "Nothing, as long as the classifier is tuned inside the folds": "Tuning inside the folds doesn’t undo a choice already made with every row."
+      }
+    },
+    {
+      "id": "saved-twice",
+      "prompt": "A table has 400 customers saved twice. You split it 75/25 at random. About how many test rows have their twin in training?",
+      "correctOption": "150",
+      "explanation": "A pair is split when one copy lands on each side: 2 × 0.75 × 0.25 = 0.375. And 400 × 0.375 = 150.",
+      "hints": {
+        "75": "That counts only one way round. Either copy can be the one that lands in test.",
+        "100": "That’s a quarter of the pairs. Either copy can be the one that lands in test.",
+        "None: a random split keeps copies apart": "A random split doesn’t know that two rows are copies. Work out the chance that one pair gets separated."
+      }
+    },
+    {
+      "id": "export-date",
+      "prompt": "A churn table's \"tickets in the last 90 days\" was counted on the export date, two months after the prediction date. What's wrong with it?",
+      "correctOption": "It counts tickets from the label window, cancellation calls included, so recount it as of the prediction date",
+      "explanation": "Counting two months later takes in the days when customers were leaving. On the prediction date you wouldn’t have that number.",
+      "hints": {
+        "Only that 90 days is too long a window": "The length is fine. Look at which 90 days they are.",
+        "It's too old: recount it on the day you train": "It’s the opposite of too old. It runs past the day you’d predict.",
+        "Nothing: it's a count of past tickets": "They’re past tickets on the export date. Were they in the past on the prediction date?"
+      }
+    },
+    {
+      "id": "new-customers",
+      "prompt": "You have one row per order, and customers place many orders. You want to know how the model will do on customers who haven't signed up yet. How should you split?",
+      "correctOption": "By customer, so each customer's orders all land on one side",
+      "explanation": "You want to know how it does on strangers. If one customer’s orders are on both sides, the test is partly on people the model already knows.",
+      "hints": {
+        "Randomly by order, with a fixed seed": "A seed makes the split repeatable, but one customer’s orders still land on both sides.",
+        "By order, stratified by the label": "That balances the labels, but one customer’s orders still land on both sides.",
+        "By the order's value, high and low": "That tests on different orders, not different people. Who should the test set be made of?"
+      }
+    },
+    {
+      "id": "too-good",
+      "prompt": "A new churn model scores AUC 0.97. Last year's model scored 0.78 on the same kind of data. What's the best first move?",
+      "correctOption": "Look at its most important columns and when each one is recorded",
+      "explanation": "A jump from 0.78 to 0.97 on the same kind of data is more likely a leak than a better model. A leaked column usually ranks near the top, and the day it’s recorded gives it away.",
+      "hints": {
+        "Ship it, since better features finally paid off": "A jump this big on the same kind of data should make you suspicious first.",
+        "Retrain with a different seed to confirm the score": "A leak gives the same high score with any seed.",
+        "Add more trees to push it higher": "A higher score isn’t the goal yet. First find out where this one came from."
+      }
+    },
+    {
+      "id": "shuffled-labels",
+      "prompt": "On 4,000 customers, you shuffle the churn labels at random and run your whole cross-validation again, preparation included. It reports an AUC of 0.71. What does that tell you?",
+      "correctOption": "A step outside the folds is learning from the labels, such as picking columns or target-encoding on every row",
+      "explanation": "Shuffled labels can’t be predicted, so an honest run scores about 0.5. Getting 0.71 means some step saw the labels of rows it was later scored on.",
+      "hints": {
+        "Nothing: 0.71 is within the noise of five folds": "With 4,000 customers, chance stays close to 0.5. This is far above it.",
+        "A column was written after the prediction date": "After shuffling, even a leaky column no longer matches the labels. What could still learn from them?",
+        "The model is strong enough to find signal anywhere": "There’s no signal left to find once the labels are shuffled."
+      }
+    }
+  ],
+  "courses/classical-ml/12": [
+    {
+      "id": "six-bills",
+      "prompt": "Bills are $5, $9, $13, $40, $44 and $48, with k = 2 and centres starting at $5 and $9. Where do the centres end?",
+      "correctOption": "$9 and $44",
+      "explanation": "First $5 stands alone and the rest average $30.80. Then $9 and $13 are closer to $5, so the low group averages $9 and the high one (40 + 44 + 48) ÷ 3 = $44.",
+      "hints": {
+        "$7 and $44": "Check $13: which centre is it closer to after the first move?",
+        "$13 and $40, the edges of the two groups": "A centre is the average of its group, not its edge.",
+        "$5 and $30.80, after the first move": "That’s after one move. Assign the bills again and see whether any switch."
+      }
+    },
+    {
+      "id": "plans-to-design",
+      "prompt": "On your customers, silhouette is 0.41 at k = 3 and 0.43 at k = 7. The product team can only design three or four plans. What do you do?",
+      "correctOption": "Use 3 or 4: the scores are nearly equal, and groups the team can act on matter more than a small gain",
+      "explanation": "A gap of 0.02 is small, and the groups have to be useful. Seven groups don’t help a team that can design three or four plans.",
+      "hints": {
+        "Keep adding clusters until silhouette stops rising": "Silhouette is one clue, not the goal. What will the team do with the groups?",
+        "Use k = 7, because the score is higher": "It’s higher, but only by 0.02. What would the team do with seven groups?",
+        "Average the two and use k = 5": "Averaging doesn’t mean anything here, and the team can’t use five."
+      }
+    },
+    {
+      "id": "no-correlation",
+      "prompt": "Two standardised columns have correlation 0. How much of the spread does the first principal component keep?",
+      "correctOption": "50%",
+      "explanation": "With correlation 0, each direction has variance 1 out of a total of 2. No direction is better than another, so the first keeps half.",
+      "hints": {
+        "100%": "That would need the two columns to move together perfectly.",
+        "0%": "Some of the spread runs along any direction. How much, when they’re all the same?",
+        "90%": "That was for a correlation of 0.8. Try the same sum with 0."
+      }
+    },
+    {
+      "id": "total-up",
+      "prompt": "k-means' totals after each step were 8,472, 2,380, 923 and 394.67. Could an assign or a move step ever make the total go up?",
+      "correctOption": "No: each step can only lower the total or leave it the same",
+      "explanation": "Assigning picks each row’s nearest centre, and the average is the point with the smallest total squared distance to its rows. Neither can make the total bigger.",
+      "hints": {
+        "Yes, often, which is why k-means needs many rounds": "It needs several rounds, but not because it goes backwards. What does each step do to the distances?",
+        "Only a move step can raise it": "A move puts the centre at its rows’ average. What does that do to the total squared distance?",
+        "Only when k is larger than 3": "The number of groups doesn’t change what each step does to the distances."
+      }
+    },
+    {
+      "id": "lower-inertia",
+      "prompt": "You run k-means once and the clusters look wrong. Running it again from a different random start gives a lower inertia. What does that tell you?",
+      "correctOption": "The first run stopped at a worse arrangement it couldn't get out of; keep the run with the lowest inertia",
+      "explanation": "k-means stops when its own moves can’t improve things, and where it stops depends on where it started. That’s why you run several starts and keep the tightest.",
+      "hints": {
+        "The second run must have the right k": "Both runs used the same k. Only the start was different.",
+        "The first run had a bug": "It can do exactly what it should and still stop in a poor place.",
+        "k-means is random, so its results mean nothing": "The start is random, but you can compare the runs. Which number tells you which is better?"
+      }
+    },
+    {
+      "id": "sixty-four-to-ten",
+      "prompt": "You compress 64 columns to 10 with PCA before training a classifier on them. What's the risk?",
+      "correctOption": "PCA never looks at the label, so a direction with little spread that mattered for the label can be dropped",
+      "explanation": "PCA keeps the directions with the most spread, and spread isn’t the same as usefulness. Cross-validation can tell you whether the shorter table predicts as well.",
+      "hints": {
+        "The new columns leak the label": "PCA doesn’t use the label at all, so it can’t leak it. What does that mean for what it keeps?",
+        "PCA always removes the most useful information": "Not always. It drops the directions with the least spread. When would that hurt?",
+        "The classifier can't read principal components": "They’re ordinary number columns, so a classifier reads them without trouble."
+      }
+    },
+    {
+      "id": "no-real-groups",
+      "prompt": "You run k-means with k = 5 on customers spread evenly, with no real groups. What do you get?",
+      "correctOption": "Five clusters anyway, each a slice of the cloud",
+      "explanation": "k-means always gives as many groups as you ask for, real or not. Check the silhouette, and whether the groups come back on another sample.",
+      "hints": {
+        "One cluster, since that's the truth": "It can’t choose a different number of groups. You set k.",
+        "Five clusters, each with zero inertia": "Inertia reaches zero only when every row sits on its centre.",
+        "An error saying there are no clusters": "k-means never checks whether groups exist. What does it do with the k you give it?"
+      }
+    }
+  ],
+  "courses/classical-ml/13": [
+    {
+      "id": "retention-call",
+      "prompt": "The export also holds retention_call, ticked when a customer phones to cancel. Before training anything, which column has to come out of the table?",
+      "correctOption": "retention_call",
+      "explanation": "It’s ticked because a customer is cancelling, so it’s part of the outcome. On the 1st of the month it would be empty.",
+      "hints": {
+        "months as a customer, because new customers churn more": "That’s a real pattern, and you’d know it on the 1st. Look for a column written because someone is leaving.",
+        "country, because it has six values": "Six values is fine: each gets a column of its own. Look for a column written because someone is leaving.",
+        "days_since_login, because some of it is missing": "Blanks can be filled and flagged. Look for a column written because someone is leaving."
+      }
+    },
+    {
+      "id": "one-standard-error",
+      "prompt": "Boosted trees score 0.851 and logistic regression 0.832, each with a fold spread of 0.020 over five folds. Which does the one-standard-error rule take?",
+      "correctOption": "Boosted trees: the gap, 0.019, is about twice one standard error, 0.009",
+      "explanation": "One standard error is 0.020 ÷ √5, or about 0.009. Logistic regression is 0.019 behind, so it isn’t within one standard error of the best.",
+      "hints": {
+        "Logistic regression: 0.019 is less than the spread, 0.020": "The rule doesn’t use the spread itself. Divide it by √5 first.",
+        "Neither yet: score both on the test set and keep the winner": "The test set is for one final score, not for choosing between models.",
+        "Logistic regression: the simpler model always wins": "The simpler one wins only when it’s close enough. Work out one standard error."
+      }
+    },
+    {
+      "id": "thirty-dollar-offer",
+      "prompt": "The offer's price rises to $30, and a lost customer still costs $200. Using the rule from \"Measuring a classifier\", what threshold should the model use now?",
+      "correctOption": "About 0.13, with no retraining",
+      "explanation": "The rule is 30 ÷ (30 + 200), about 0.13. The probabilities don’t depend on the price, so only the threshold moves.",
+      "hints": {
+        "0.091, the old rule": "That used the $20 price. Put $30 into the same rule.",
+        "Retrain the model on the new prices first": "The model predicts who leaves, and a new price doesn’t change that. What does it change?",
+        "0.15: 30 ÷ 200": "Nearly. Divide by the two costs added together."
+      }
+    },
+    {
+      "id": "live-api",
+      "prompt": "Which of these needs a live API rather than a nightly batch job?",
+      "correctOption": "Flagging a card payment as possible fraud before it's approved",
+      "explanation": "The shopper is waiting and the payment has only just arrived, so no score could have been stored the night before.",
+      "hints": {
+        "Choosing who gets a $20 offer by email this month": "Nobody is waiting for an answer, and a monthly list can be made overnight.",
+        "A churn report by country for Monday's meeting": "It’s needed on Monday, so it can be made the night before.",
+        "The accounts a sales team should call tomorrow": "Tomorrow’s list can be made tonight."
+      }
+    },
+    {
+      "id": "inside-the-pipeline",
+      "prompt": "Why do the median fill and the scaler sit inside the pipeline, instead of running once on all 4,000 training rows before cross-validation?",
+      "correctOption": "So each fold learns them from its own training rows, and the rows it scores played no part",
+      "explanation": "A median or a mean learned from all 4,000 rows would include the fold being scored. Inside the pipeline, each fold learns them again without it.",
+      "hints": {
+        "Because the median of a column changes the label": "Filling a column doesn’t touch the label. Think about which rows the median is worked out from.",
+        "To make cross-validation run faster": "It’s slightly slower, since every fold fits them again. What does that buy you?",
+        "Because scikit-learn won't scale a DataFrame outside a pipeline": "scikit-learn will do that without complaint. The reason is about which rows a step learns from."
+      }
+    },
+    {
+      "id": "ten-days-ago",
+      "prompt": "The table's newest snapshot is from 10 days ago. What's wrong with training on its rows?",
+      "correctOption": "Their 30-day windows aren't over, so some customers who will cancel still look like stayers",
+      "explanation": "Someone who cancels on day 20 has no cancellation recorded yet. Leave those rows out until all 30 days have passed.",
+      "hints": {
+        "They'd make the test set too small": "You could take the test rows from older snapshots. Look at how the label is made.",
+        "Nothing: newer rows are always better": "Newer is often good, but the label needs 30 days to be known.",
+        "Their columns weren't known on the snapshot date": "The columns are fine. It’s the label that isn’t ready."
+      }
+    },
+    {
+      "id": "boosted-drop",
+      "prompt": "Say you had carried the boosted model forward instead. Its test AUC is 0.755, against 0.777 from cross-validation. What should happen next?",
+      "correctOption": "Report 0.755 and the test cost: a small drop is expected, because the winner of a search is picked partly for luck",
+      "explanation": "The winner of a search is partly lucky, so a small drop is normal. Changing things until the test score rises would make that score meaningless.",
+      "hints": {
+        "Add the test rows to training and score them again": "Then it would be scored on rows it had trained on, which tells you nothing about new customers.",
+        "Go back, tune until the test AUC reaches 0.777, and report that": "Tuning until the test score rises uses the test set up. It would measure nothing.",
+        "Throw the model away, since it failed on new data": "The drop is 0.022. Is that a surprise for the best of a search?"
+      }
+    },
+    {
+      "id": "half-the-offers",
+      "prompt": "A manager wants at least half the offers to reach real churners. On the out-of-fold probabilities that takes a threshold of 0.37: 208 offers, catching 106 of the 502 churners. What do you tell them?",
+      "correctOption": "It costs $81,240, against $49,800 at 0.07: at $20 an offer against $200 a miss, an offer pays when the chance is above 1 in 11",
+      "explanation": "At 0.37, 102 offers are wasted ($2,040) and 396 churners are missed ($79,200). A miss costs ten times as much as a wasted offer, so it pays to send many that miss.",
+      "hints": {
+        "Agree: precision is the number that matters": "Precision leaves out the misses. How many churners get no offer at 0.37, and what does that cost?",
+        "Go further, to 0.5, for even better precision": "That would miss even more churners, at $200 each.",
+        "Lower the threshold to 0.02, so recall reaches 100%": "Closer to the right idea, but this goes past the cheapest point. Compare the costs at 0.07 and 0.37."
+      }
+    }
+  ]
+}

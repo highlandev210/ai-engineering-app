@@ -1,0 +1,719 @@
+{
+  "courses/engineering-toolkit/01": [
+    {
+      "id": "three-up",
+      "prompt": "You're in /home/ana/projects/textstats/data. You type cd ../../../notes. Where are you now?",
+      "correctOption": "/home/ana/notes",
+      "explanation": "Each .. climbs one folder: data to textstats, textstats to projects, projects to ana. From /home/ana, notes is one step down.",
+      "hints": {
+        "/home/notes": "That’s one step too many. Count them again: each .. climbs out of one folder.",
+        "/home/ana/projects/notes": "That’s one step too few. Count them again: there are three .. in the path.",
+        "An error: notes isn't inside data": "It doesn’t have to be inside data. The path climbs out of data first, then goes down."
+      }
+    },
+    {
+      "id": "last-ten",
+      "prompt": "A file has 5,000 lines. Which command prints its last 10, lines 4,991 to 5,000?",
+      "correctOption": "tail big.txt",
+      "explanation": "tail prints the end of a file, and it prints 10 lines unless you ask for a different number.",
+      "hints": {
+        "head -n 10 big.txt": "head reads from the start of the file. You want the end.",
+        "wc -l big.txt": "wc -l counts the lines. It doesn’t print them.",
+        "tail -n 4991 big.txt": "The number after -n is how many lines to print, so this would print 4,991 of them."
+      }
+    },
+    {
+      "id": "copy-results",
+      "prompt": "You're in a folder that holds results, a folder of CSV files. What does cp results results-old do?",
+      "correctOption": "Refuses, because results is a folder and there's no -R",
+      "explanation": "Copying a folder means going through everything inside it, and cp does that only when you ask with -R. Without it, cp stops and says results is a directory.",
+      "hints": {
+        "Copies only the files, not the folder": "cp won’t go inside a folder by itself. What does it need to be told?",
+        "Renames results to results-old": "Renaming is mv’s job. cp leaves the original where it is.",
+        "Copies the folder and its files to results-old": "That’s probably what the person wanted. Which flag is missing?"
+      }
+    },
+    {
+      "id": "star-csv",
+      "prompt": "The folder data has scores.csv, scores.csv.bak and reviews.txt in it. Which files does rm data/*.csv delete?",
+      "correctOption": "scores.csv only",
+      "explanation": "data/*.csv matches names that end in .csv. scores.csv.bak ends in .bak, and reviews.txt ends in .txt.",
+      "hints": {
+        "scores.csv and scores.csv.bak": "Look at how the second name ends. The pattern has nothing after .csv.",
+        "All three": "The pattern asks for names ending in .csv. Check each name.",
+        "None, because rm needs -r to use a pattern": "rm needs -r for a folder, not for a pattern. The shell swaps the pattern for names first."
+      }
+    },
+    {
+      "id": "up-then-notes",
+      "prompt": "You're in /home/ana/projects, and /home/ana has a folder called notes. You type cd ../notes. Where are you now?",
+      "correctOption": "/home/ana/notes",
+      "explanation": ".. goes from projects up to /home/ana, and notes is inside that.",
+      "hints": {
+        "/notes": "That would need more .. steps, to climb all the way to the top of the disk.",
+        "Nowhere: it's an error, because notes isn't inside projects": "It needn’t be inside projects. Where does the .. take you first?",
+        "/home/ana/projects/notes": "The path starts with .., so it leaves projects before looking for notes."
+      }
+    },
+    {
+      "id": "latest-entries",
+      "prompt": "A log file has two million lines, and you want to see the latest entries. What do you run first?",
+      "correctOption": "tail -n 20 app.log",
+      "explanation": "New lines go at the end of a log, and tail jumps straight there without printing the other two million.",
+      "hints": {
+        "cat app.log": "This prints all two million lines. Which command prints only the end?",
+        "head app.log": "This shows the first lines, which are the oldest entries.",
+        "Open it in your editor": "Opening two million lines is slow, and you only need the end."
+      }
+    },
+    {
+      "id": "star-and-dots",
+      "prompt": "A folder holds .env, notes.txt and todo.txt. What does echo * print there?",
+      "correctOption": "notes.txt todo.txt",
+      "explanation": "* skips names that start with a dot, so .env isn’t listed. The shell puts the other two in alphabetical order.",
+      "hints": {
+        ".env notes.txt todo.txt": "Nearly. One of these names starts with a dot. What does * do with those?",
+        ".env": "What’s special about a name that starts with a dot? Think about what * does with those.",
+        "*": "That’s what bash prints when nothing matches. Here some names do."
+      }
+    },
+    {
+      "id": "stop-it",
+      "prompt": "A command has been running far longer than it should, and you want your prompt back. What do you press?",
+      "correctOption": "Ctrl-C",
+      "explanation": "Ctrl-C tells the running command to stop, and the shell gives you your prompt back.",
+      "hints": {
+        "Type exit and press Enter": "The shell isn’t listening while a command runs, so it wouldn’t read this.",
+        "Ctrl-Z": "This only pauses the command. It’s still there, waiting to carry on.",
+        "Close the terminal window": "That works, but you lose the whole session. There’s a key for stopping one command."
+      }
+    }
+  ],
+  "courses/engineering-toolkit/02": [
+    {
+      "id": "crash-traceback",
+      "prompt": "You run python3 train.py > log.txt, and the script crashes. Where does the traceback end up?",
+      "correctOption": "On your screen, and not in log.txt",
+      "explanation": "Python writes tracebacks to standard error, stream 2. The > sends only stream 1 to the file.",
+      "hints": {
+        "In log.txt and on your screen": "A line goes to one place, not both. Which stream does a traceback use?",
+        "Nowhere; it's lost": "It isn’t lost. Only results were sent to the file. Where do errors go?",
+        "In log.txt": "> catches standard output only. Which stream does a traceback use?"
+      }
+    },
+    {
+      "id": "missing-sort",
+      "prompt": "Without the first sort, cut -d' ' -f4 access.log | uniq -c lists /api/runs on several different lines, each with a small count. Why?",
+      "correctOption": "uniq only merges identical lines that sit next to each other",
+      "explanation": "uniq compares each line only with the one before it. Sorting first puts identical lines next to each other, so they merge into one count.",
+      "hints": {
+        "uniq -c counts characters, not lines": "The -c counts lines. Think about which lines uniq compares.",
+        "cut split the lines in the wrong place": "The paths come out right. Think about which lines uniq compares.",
+        "The log has spaces at the ends of some lines": "The path is in the middle of the line, so the end doesn’t matter. Think about which lines uniq compares."
+      }
+    },
+    {
+      "id": "not-exported",
+      "prompt": "You type DATA_DIR=/data at the prompt, then run python3 load.py, which reads os.environ.get(\"DATA_DIR\"). What does it get?",
+      "correctOption": "None",
+      "explanation": "Without export, the variable stays in the shell. The new Python process never gets a copy, so .get() finds nothing and returns None.",
+      "hints": {
+        "An error from the shell": "The shell is happy to set a variable. What happens when Python looks for it?",
+        "The string \"DATA_DIR\"": "That’s the name it asks for, not the value. Did the value reach Python?",
+        "\"/data\"": "That’s its value in the shell. A new process gets only the variables that were exported."
+      }
+    },
+    {
+      "id": "no-set-line",
+      "prompt": "A script with no set line runs python3 clean.py and then python3 train.py. clean.py crashes halfway through. What happens next?",
+      "correctOption": "train.py runs anyway, on whatever clean.py left behind",
+      "explanation": "Without set -e, bash goes on to the next line whatever happened before. So train.py trains on half-cleaned data.",
+      "hints": {
+        "Bash runs clean.py a second time": "Bash never tries a line again by itself.",
+        "The script stops at the crash": "It would with set -e at the top. This script has no set line.",
+        "Nothing ran at all, because bash checks every line first": "Bash reads and runs a script one line at a time."
+      }
+    },
+    {
+      "id": "sort-onto-itself",
+      "prompt": "names.txt holds three names. You run sort names.txt > names.txt. What's in names.txt afterwards?",
+      "correctOption": "Nothing: the file is empty",
+      "explanation": "The shell opens names.txt for writing first, and that empties it. By the time sort starts, there’s nothing left to read. Use another file name, then mv it.",
+      "hints": {
+        "The three names, sorted": "That’s the hope. But what does > do to the file before sort starts?",
+        "The three names, unsorted": "The file does change. What does > do to it before sort starts?",
+        "An error, and the file is unchanged": "There’s no error at all, which is what makes this one nasty."
+      }
+    },
+    {
+      "id": "path-order",
+      "prompt": "Your PATH is /usr/local/bin:/usr/bin:/bin, and both /usr/local/bin and /usr/bin hold a program called python3. You type python3. Which one runs?",
+      "correctOption": "/usr/local/bin/python3",
+      "explanation": "The shell looks through PATH’s folders from left to right and runs the first python3 it finds. /usr/local/bin comes first.",
+      "hints": {
+        "Whichever was installed last": "Install dates don’t matter. The order of the folders in PATH does.",
+        "/usr/bin/python3, the system's own": "That one is there, but the shell finds another first. Read PATH from left to right.",
+        "Neither: the shell asks which you meant": "The shell never asks. It takes the first match."
+      }
+    },
+    {
+      "id": "hidden-failure",
+      "prompt": "A script has set -e but not pipefail. One line is grep ERROR app.log | wc -l, and app.log doesn't exist. What happens?",
+      "correctOption": "grep's error shows, wc prints 0, and the script carries on",
+      "explanation": "Without pipefail, a pipe’s exit code is its last command’s. wc counted zero lines without trouble, so set -e sees a success.",
+      "hints": {
+        "The script stops at that line": "It would with pipefail. Without it, whose exit code does the pipe return?",
+        "The script stops before running anything": "Bash doesn’t check ahead. It runs each line as it gets there.",
+        "wc prints an error too": "wc has no trouble: it gets no lines and counts them."
+      }
+    },
+    {
+      "id": "no-last-newline",
+      "prompt": "A file holds three lines, but the last one has no newline after it. What does wc -l report?",
+      "correctOption": "2",
+      "explanation": "wc -l counts newline characters. Three lines with no newline after the last one make 2.",
+      "hints": {
+        "0": "The first two lines do end with a newline. How many is that?",
+        "3": "That’s how many lines you’d see. wc -l counts something slightly different.",
+        "4": "wc -l counts newline characters. How many are there?"
+      }
+    }
+  ],
+  "courses/engineering-toolkit/03": [
+    {
+      "id": "commit-too-soon",
+      "prompt": "In a brand-new repository, you run git commit -m \"First version\" straight away. What happens?",
+      "correctOption": "Nothing is saved: git says nothing has been added to commit",
+      "explanation": "git commit saves only what git add has put in the staging area, and nothing has been added yet. The files show up as untracked.",
+      "hints": {
+        "Every file in the folder is committed": "Git never picks files up by itself. What has to come first?",
+        "Git asks you which files you meant": "Git doesn’t ask. It looks in the staging area. What’s in there?",
+        "An empty commit is saved": "Git doesn’t save an empty commit unless you ask for one."
+      }
+    },
+    {
+      "id": "edited-after-add",
+      "prompt": "You edit count.py and README.md, run git add count.py, edit count.py once more, then run git commit. What does the commit contain?",
+      "correctOption": "count.py, as it was when you ran git add",
+      "explanation": "git add copies the file as it is at that moment. The later edit stays on your disk, unstaged, and README.md was never added.",
+      "hints": {
+        "count.py, as it is now": "You changed it again after git add. Which version did git add copy?",
+        "README.md only": "README.md changed, but you never added it.",
+        "Both files, as they are now": "A commit holds only what was added. Which file was, and when?"
+      }
+    },
+    {
+      "id": "head-three",
+      "prompt": "git log --oneline lists five commits, newest first: 7c1e2a9 (HEAD -> main), 41b09fd, c3d8e20, 9a0f5b1 and 2e7714c. Which commit does git show HEAD~3 show?",
+      "correctOption": "9a0f5b1",
+      "explanation": "HEAD is 7c1e2a9, the newest. Three steps back go to 41b09fd, then c3d8e20, then 9a0f5b1.",
+      "hints": {
+        "c3d8e20": "That’s two steps back. Start counting from HEAD as 0.",
+        "41b09fd": "That’s one step back. HEAD~3 is three.",
+        "2e7714c": "That’s four steps back. HEAD itself is step 0."
+      }
+    },
+    {
+      "id": "still-listed",
+      "prompt": "A .gitignore holds two lines, data/ and *.pt. Which of these files does git status still list?",
+      "correctOption": "notes/data.md",
+      "explanation": "notes/data.md is a file called data.md. The pattern data/ matches only folders called data, and *.pt only names ending in .pt.",
+      "hints": {
+        "data/raw/prices.csv": "This is inside a folder called data, and data/ hides that.",
+        "notes/data/old.csv": "data/ matches a folder of that name at any depth, so this one is hidden too.",
+        "models/best.pt": "*.pt matches in every folder, so this one is hidden."
+      }
+    },
+    {
+      "id": "double-m",
+      "prompt": "git status --short shows MM count.py. What does that mean?",
+      "correctOption": "count.py is staged, and has changed again since it was staged",
+      "explanation": "The left M is the staging area and the right M is the working tree. So one change is staged, and you made another after that.",
+      "hints": {
+        "count.py has a merge conflict": "A conflict shows as UU. What do the two columns stand for?",
+        "count.py was changed twice since the last commit": "Two edits without git add would show a single M, on the right. What does the left one mean?",
+        "count.py was added twice": "Adding a file twice still leaves one M, on the left. What does the right one mean?"
+      }
+    },
+    {
+      "id": "a-year-later",
+      "prompt": "Which commit message helps most when someone reads the history a year from now?",
+      "correctOption": "\"Ignore punctuation when counting, so 'word,' and 'word' match\"",
+      "explanation": "It says what the commit does and why, which the diff alone can’t tell you.",
+      "hints": {
+        "\"fix\"": "Fix what? Someone reading in a year has only this line to go on.",
+        "\"WIP, more later\"": "This says how you felt about the work, not what changed.",
+        "\"Updated count.py\"": "The diff already shows which file changed. What would you want to know as well?"
+      }
+    },
+    {
+      "id": "ignored-too-late",
+      "prompt": "Last week you committed .env, with an API key in it. Today you add .env to .gitignore and commit that. What's true now?",
+      "correctOption": "Git still tracks .env, and the key is still in last week's commit",
+      "explanation": ".gitignore only affects files git isn’t tracking yet. Stop tracking it with git rm --cached .env, and treat the key as leaked: cancel it and make a new one.",
+      "hints": {
+        "Git stops tracking .env, and the key is gone from the history": "A .gitignore never changes old commits, and it doesn’t stop git tracking a file it already tracks.",
+        "The file is removed from every old commit": "Old commits stay as they are. What does .gitignore do to a file that’s already committed?",
+        "Git deletes .env from your disk": "Git leaves your file alone. The trouble is what’s in the history."
+      }
+    },
+    {
+      "id": "nothing-to-commit",
+      "prompt": "A nightly script runs under set -e. One line is git commit -m \"Nightly results\", and on some nights nothing has changed. What happens on those nights?",
+      "correctOption": "git commit returns 1, so the script stops there",
+      "explanation": "With nothing to commit, git commit returns 1. set -e ends a script at the first command that doesn’t return 0.",
+      "hints": {
+        "git makes an empty commit, and the script goes on": "Git doesn’t save empty commits unless you ask for one. What does it return instead?",
+        "git waits for you to stage something": "Git doesn’t wait. It says there’s nothing to commit and ends.",
+        "The script skips that line and goes on": "It would carry on without set -e. What does set -e do after a command that doesn’t return 0?"
+      }
+    }
+  ],
+  "courses/engineering-toolkit/04": [
+    {
+      "id": "two-labels",
+      "prompt": "You're on main at a24cc41. You run git switch -c fix-readme and commit twice, then git switch main and commit once. Where do the labels point?",
+      "correctOption": "fix-readme two commits past a24cc41, and main one commit past it, on a different commit",
+      "explanation": "A label moves only when you commit on its branch. You made two commits on fix-readme and one on main, so they now point at different commits.",
+      "hints": {
+        "Both on the newest commit": "Only the branch you’re on moves when you commit. You switched back to main before the last one.",
+        "main on the newest, with all three commits in its history": "main’s history has its own commit. The other two are only on fix-readme until you merge.",
+        "fix-readme three commits past a24cc41": "Your last commit was made on main. Which label moved then?"
+      }
+    },
+    {
+      "id": "both-moved",
+      "prompt": "You're on main. Since the branch feature started, main has gained two commits and feature one. You run git merge feature. What happens?",
+      "correctOption": "Git makes a merge commit with two parents",
+      "explanation": "Each branch has commits the other lacks, so main’s label can’t just slide forward. Git joins the two histories with a new commit.",
+      "hints": {
+        "feature's commit is copied onto the end of main": "That’s closer to a rebase. A merge leaves existing commits where they are.",
+        "A fast-forward: main moves to feature's commit": "That works only when main hasn’t moved. Here it gained two commits.",
+        "Nothing, because feature is behind main": "feature has a commit that main lacks, so there’s something to bring in."
+      }
+    },
+    {
+      "id": "head-side",
+      "prompt": "You're on a branch called feature and run git merge main, which stops on a conflict. Whose version sits between <<<<<<< HEAD and =======?",
+      "correctOption": "feature's, the branch you're on",
+      "explanation": "HEAD is the branch you’re on, and here that’s feature. main’s version comes after the =======.",
+      "hints": {
+        "Whichever was committed last": "Time doesn’t matter. HEAD always means the same thing. What does it point to?",
+        "main's, the branch being merged in": "The incoming version comes after =======. Which branch does HEAD point to?",
+        "The version from the commit where the two split": "Git doesn’t show that one here. Which branch does HEAD point to?"
+      }
+    },
+    {
+      "id": "new-branch-size",
+      "prompt": "How much does git copy when you make a new branch?",
+      "correctOption": "One small file that holds a commit id",
+      "explanation": "A branch is a label: a file holding the id of the commit it points at. That’s why making one is instant, even in a huge project.",
+      "hints": {
+        "Only the files you've changed": "Your changes stay where they are. What is a branch, underneath?",
+        "The full history up to now": "The history is shared by every branch. What is a branch, underneath?",
+        "The whole project folder": "There’s still one folder. What is a branch, underneath?"
+      }
+    },
+    {
+      "id": "slide-forward",
+      "prompt": "main hasn't changed since you made top-words. On main, you run git merge top-words. What does git create?",
+      "correctOption": "Nothing new: main's label moves to the branch's last commit",
+      "explanation": "main’s last commit is already in top-words’ history, so git only has to slide the label forward. That’s a fast-forward.",
+      "hints": {
+        "A conflict, because both branches have count.py": "Both have the file, but only one side changed it. A conflict needs both.",
+        "A merge commit with two parents": "That happens when both branches have moved. main hasn’t.",
+        "A copy of each commit from the branch": "The commits already exist, so nothing needs copying. What does git have to move?"
+      }
+    },
+    {
+      "id": "conflict-solved",
+      "prompt": "You've edited count.py: the markers are gone and the line reads the way you want. What tells git the conflict is resolved?",
+      "correctOption": "git add count.py, then git commit",
+      "explanation": "git add marks the file as resolved, and the commit finishes the merge. Git doesn’t check your fix, so run the code first.",
+      "hints": {
+        "Saving the file": "Saving changes the file on disk. Git waits for you to say you’re done with it.",
+        "Deleting the unique-count branch": "That removes a label. The merge would still be unfinished.",
+        "git merge --continue, with nothing else": "That stops while a file is still marked as conflicted. Which command clears the mark?"
+      }
+    }
+  ],
+  "courses/engineering-toolkit/05": [
+    {
+      "id": "fetched-three",
+      "prompt": "You run git fetch, and git status says your branch is behind 'origin/main' by 3 commits. How many of those commits have reached your files?",
+      "correctOption": "None yet",
+      "explanation": "git fetch downloads the commits and moves the origin/main label. Your own main and your files change only when you pull or merge.",
+      "hints": {
+        "Only the newest": "Fetch treats all three the same way. What does it change on your side?",
+        "All 3": "They’ve been downloaded, but that isn’t the same as being in your files. What does fetch leave alone?",
+        "Those that don't touch files you changed": "Fetch doesn’t look at your files at all. What does it move?"
+      }
+    },
+    {
+      "id": "three-replayed",
+      "prompt": "A branch has three commits of its own. You rebase it onto a main that has two new commits, with no conflicts. How many of the branch's commits get new ids?",
+      "correctOption": "All three",
+      "explanation": "The first commit gets a new parent, so it gets a new id. That changes the parent of the second, and then of the third.",
+      "hints": {
+        "None, since a rebase only moves the label": "A rebase replays the commits, which makes new ones. What goes into a commit’s id?",
+        "Only the first, since the others keep the same parent": "The second commit’s parent is the first one, and the first one has just changed.",
+        "Two, one for each new commit on main": "main’s commits set the new starting point, not the number. How many commits get replayed?"
+      }
+    },
+    {
+      "id": "lease",
+      "prompt": "You rebased your branch and push it with --force-with-lease. Since your last fetch, a teammate pushed a fix to the same branch on the server. What happens?",
+      "correctOption": "The push is refused, because the server's branch isn't where you last saw it",
+      "explanation": "The lease checks that the server’s branch is still where you last saw it. Your teammate moved it, so git stops and their fix is safe. Fetch, look at it, then rebase again.",
+      "hints": {
+        "It succeeds and keeps both versions": "A push never combines two versions. What does the lease check first?",
+        "Git merges their fix into your branch first": "A push never merges anything. What does the lease check first?",
+        "It succeeds, and the teammate's fix is lost": "That’s the danger with plain --force. What does the lease check first?"
+      }
+    },
+    {
+      "id": "rebase-and-merge",
+      "prompt": "A pull request with three commits is merged on GitHub with \"Rebase and merge\". What lands on main?",
+      "correctOption": "Three new commits with the same changes and new ids, and no merge commit",
+      "explanation": "GitHub replays the three commits on the end of main. New parents mean new ids, and a straight line needs no merge commit.",
+      "hints": {
+        "The same three commits, ids unchanged, plus a merge commit": "That’s nearer to the plain merge button. What happens to ids in a rebase?",
+        "One commit holding all three commits' changes": "That’s “Squash and merge”. A rebase keeps the commits separate.",
+        "Nothing until someone pulls": "main on the server changes straight away. Pulling only updates your copy."
+      }
+    },
+    {
+      "id": "after-fetch",
+      "prompt": "You run git fetch, and it reports a new commit on origin/main. What has changed in your project folder?",
+      "correctOption": "Nothing yet: origin/main moved, but your main and your files are as they were",
+      "explanation": "Fetch only updates what you know about the server. git pull, or a merge, is what brings the commit into your files.",
+      "hints": {
+        "Your files now match the server's": "That needs one more step after the fetch. What does fetch move?",
+        "A conflict, if your teammate changed files you have open": "Conflicts come from merging or rebasing. Fetch does neither.",
+        "Your main was merged with the server's": "That’s what git pull does. Fetch is only its first half."
+      }
+    },
+    {
+      "id": "new-ids",
+      "prompt": "After the rebase, your two commits hold the same changes as before, but they have new ids. Why?",
+      "correctOption": "A commit's id covers its parent's id too, and the parent changed",
+      "explanation": "An id is worked out from everything in the commit, and its parent is part of that. Same changes on a new parent give a new id.",
+      "hints": {
+        "They don't; only the branch label moved": "They do change: caff15d became a101d37 in the lesson. What else goes into an id?",
+        "Git adds a note about the rebase to each message": "The messages stay the same. What else goes into an id?",
+        "Git renumbers commits on every rebase, to be safe": "It isn’t a choice git makes to be safe. An id is worked out from what’s in the commit."
+      }
+    },
+    {
+      "id": "push-again",
+      "prompt": "You rebased a branch you'd already pushed, and git push is rejected. What's the safe way to push it?",
+      "correctOption": "git push --force-with-lease",
+      "explanation": "After a rebase the server’s commits must be replaced, so some kind of force is needed. This kind refuses if someone else has pushed since you last looked.",
+      "hints": {
+        "git push --force": "This works, but it would also wipe out a teammate’s commit without a word.",
+        "Delete the branch on the server and push again": "This opens a gap where others lose the branch, and any new commits on it go too.",
+        "git pull, then git push": "The two histories have split, so git pull stops and asks what to do. And a merge would bring back the old copies of your commits."
+      }
+    },
+    {
+      "id": "squash-five",
+      "prompt": "A pull request with five commits is merged with \"Squash and merge\". What lands on main?",
+      "correctOption": "One new commit holding all five commits' changes",
+      "explanation": "Squashing rolls all five into a single new commit on main. The separate steps stay on the pull request’s page.",
+      "hints": {
+        "All five commits, unchanged": "The button’s name is a clue. What happens to five things when you squash them?",
+        "A merge commit, plus the five commits": "That’s the plain merge button. What does squashing do to the five?",
+        "Nothing, until someone pulls": "main on the server changes straight away. Pulling only updates your copy."
+      }
+    }
+  ],
+  "courses/engineering-toolkit/06": [
+    {
+      "id": "restored-edits",
+      "prompt": "You run git restore count.py on a file holding an afternoon of edits you never staged or committed. Can you get the edits back?",
+      "correctOption": "No. Git never saw those edits, so it has no copy",
+      "explanation": "Git can only bring back what was staged, stashed or committed. These edits were only on your disk, and restore wrote over them.",
+      "hints": {
+        "Yes, git keeps a copy of every file it restores": "It doesn’t keep one. Was this version ever given to git?",
+        "Yes, with git stash pop": "That brings back what git stash saved. Was anything stashed here?",
+        "Yes, from git reflog": "The reflog lists commits. Were these edits ever in one?"
+      }
+    },
+    {
+      "id": "soft-reset",
+      "prompt": "git reset --soft HEAD~1 undoes your last commit. Where do that commit's changes go?",
+      "correctOption": "Into the staging area, ready to commit again",
+      "explanation": "--soft moves the branch back and leaves everything else alone, so the commit’s changes are still staged.",
+      "hints": {
+        "Into the working tree, unstaged": "That’s the default, called mixed. --soft is gentler still.",
+        "Onto the stash": "Only git stash puts things there.",
+        "They're deleted": "That’s --hard. --soft is the gentlest of the three."
+      }
+    },
+    {
+      "id": "shared-undo",
+      "prompt": "A commit on main broke something, and your teammates have already pulled it. What's the safest way to undo it?",
+      "correctOption": "git revert the commit, then push",
+      "explanation": "A revert adds a new commit that does the opposite. Nobody’s history changes, so your teammates can just pull.",
+      "hints": {
+        "Rebase main to drop the commit": "That gives later commits new ids, and your teammates have already pulled the old ones.",
+        "Delete the file it changed, and commit": "That removes the whole file, not only the bad change.",
+        "git reset --hard to before it, then force push": "That rewrites history your teammates already have. Which command adds to the history instead?"
+      }
+    },
+    {
+      "id": "lost-commit",
+      "prompt": "Ten minutes ago you ran git reset --hard HEAD~1 by mistake, dropping a commit you hadn't pushed. Can you get it back?",
+      "correctOption": "Yes. The commit still exists, and git reflog shows its id",
+      "explanation": "The reset only moved the branch’s label. The reflog still lists the commit’s id, and a new branch pointing at it makes it safe again.",
+      "hints": {
+        "No. --hard deletes it for good": "--hard does throw away uncommitted edits. But this was committed. Where does git list where HEAD has been?",
+        "Only if you'd pushed it first": "It’s still in your own copy, pushed or not. Where does git list where HEAD has been?",
+        "Only with a backup of the .git folder": "Git keeps its own private log. What is it called?"
+      }
+    }
+  ],
+  "courses/engineering-toolkit/07": [
+    {
+      "id": "shared-environment",
+      "prompt": "Two projects share one environment. Project A needs pandas 1.5 and project B needs pandas 2.2. You install B's requirements. What happens to A?",
+      "correctOption": "pandas 1.5 is replaced by 2.2, and A may break the next time it runs",
+      "explanation": "An environment holds one version of each package, so installing 2.2 removes 1.5. Give each project an environment of its own.",
+      "hints": {
+        "Nothing: both versions are kept side by side": "An environment has room for only one version of a package.",
+        "Python picks the right version for each project folder": "Python uses whatever is in the active environment. It doesn’t look at which project you’re in.",
+        "pip refuses to install, to protect A": "pip doesn’t know that project A exists. It does what B’s list asks."
+      }
+    },
+    {
+      "id": "module-not-found",
+      "prompt": "You run the tests and get ModuleNotFoundError: No module named 'textstats', though src/textstats is right there. What's the usual fix?",
+      "correctOption": "Install the project into the active environment with pip install -e .",
+      "explanation": "Python looks in the environment, not in your src folder. An editable install points the environment at src, so the import works everywhere.",
+      "hints": {
+        "Add the src folder to sys.path at the top of every test file": "That can work, but you’d repeat it in every file. How can the environment find the project by itself?",
+        "Move the tests inside the package": "Moving the tests doesn’t tell Python where the package is.",
+        "Rename the src folder to textstats": "The folder src/textstats is already named correctly. What does the environment know about it?"
+      }
+    },
+    {
+      "id": "six-months-later",
+      "prompt": "Your requirements file says just requests. A teammate installs from it six months later. What do they get?",
+      "correctOption": "The newest release on that day, and the newest versions of everything it needs",
+      "explanation": "With no version given, pip takes the newest on the day. Everything requests depends on can move too. A lock file stops that.",
+      "hints": {
+        "The version you had when you wrote the file": "The file doesn’t say which version that was. So what will pip choose?",
+        "An error, because no version is given": "A name by itself is allowed. What does pip choose when nothing is pinned?",
+        "Whatever pip has cached on their machine": "pip looks up which versions exist, and only then checks for a saved copy."
+      }
+    },
+    {
+      "id": "what-pytest-runs",
+      "prompt": "With its default settings, which of these does pytest run?",
+      "correctOption": "def test_counts(): in tests/test_core.py",
+      "explanation": "pytest looks in files named test_*.py, and runs the functions in them whose names start with test_.",
+      "hints": {
+        "def test_counts(): in tests/checks.py": "The function’s name is right. Look at the file’s name.",
+        "def check_counts(): in tests/test_core.py": "The file’s name is right. Look at the function’s name.",
+        "All three": "Both the file and the function need the right name. Check each pair."
+      }
+    }
+  ],
+  "courses/engineering-toolkit/08": [
+    {
+      "id": "and-before-or",
+      "prompt": "WHERE customer_id = 1 OR customer_id = 2 AND total > 100 on these seven orders. How many rows come back?",
+      "correctOption": "4",
+      "explanation": "AND is worked out before OR. So you get all three of customer 1’s orders, plus customer 2’s one order over 100.",
+      "hints": {
+        "0": "Customer 1 has three orders. Do they need to be over 100 here?",
+        "1": "That’s the answer with brackets around the OR. Without them, which goes first?",
+        "5": "Customer 2 has two orders, but only one is over 100."
+      }
+    },
+    {
+      "id": "left-join-count",
+      "prompt": "5 customers, 7 orders, and one customer, Emil, has no orders. customers LEFT JOIN orders returns how many rows?",
+      "correctOption": "8",
+      "explanation": "The seven orders each match a customer. A left join also keeps Emil, with NULLs where his order would be. That makes 7 + 1.",
+      "hints": {
+        "5": "Some customers have more than one order, and each order gets its own row.",
+        "7": "That’s an inner join, which drops Emil. What does a left join do with him?",
+        "35": "That’s every customer paired with every order. The ON condition keeps only the matches."
+      }
+    },
+    {
+      "id": "sum-in-where",
+      "prompt": "... WHERE SUM(o.total) > 100 GROUP BY c.id fails with an error. Why?",
+      "correctOption": "WHERE runs on single rows before the groups exist, so there's no sum yet",
+      "explanation": "WHERE filters single rows first, then GROUP BY gathers them. Totals exist only after that, so filter them with HAVING.",
+      "hints": {
+        "SUM can't be used with a join": "SUM works with joins. Think about when WHERE runs.",
+        "GROUP BY must come before WHERE in the text": "In the text, WHERE does come before GROUP BY. Think about when each one runs.",
+        "The column needs an alias first": "An alias wouldn’t help. Think about when WHERE runs."
+      }
+    }
+  ],
+  "courses/engineering-toolkit/09": [
+    {
+      "id": "window-rows",
+      "prompt": "The orders table has 7 rows from 4 customers. SELECT customer_id, SUM(total) OVER (PARTITION BY customer_id) FROM orders returns how many rows?",
+      "correctOption": "7",
+      "explanation": "A window function adds a value to every row without merging any. Each of the seven orders shows its customer’s total.",
+      "hints": {
+        "1": "That’s SUM without OVER, which merges everything into one row.",
+        "4": "That’s what GROUP BY customer_id would give. OVER doesn’t merge rows.",
+        "28": "Nothing is multiplied. Each row gets one extra value."
+      }
+    },
+    {
+      "id": "no-index",
+      "prompt": "A table has 10 million orders and no index besides its primary key. You ask for one customer's orders, by customer_id. Roughly how many rows does the database read?",
+      "correctOption": "All 10 million",
+      "explanation": "The rows aren’t sorted by customer_id, so the database has to check every one. An index on customer_id would let it jump to the right ones.",
+      "hints": {
+        "About 24, by halving the table each time": "Halving works only on a sorted list. Is this table sorted by customer_id?",
+        "Only that customer's orders": "It can’t know which rows those are until it has looked. What would help it?",
+        "About 1,000, a sample": "A sample could miss some of the orders, and the answer has to be exact."
+      }
+    },
+    {
+      "id": "left-column-first",
+      "prompt": "There's an index on (customer_id, placed_on). Which query can use it to jump to its rows?",
+      "correctOption": "WHERE customer_id = 42",
+      "explanation": "The index is sorted by customer_id first, so the database can jump straight to 42. It’s like finding a surname in a phone book.",
+      "hints": {
+        "WHERE placed_on >= '2026-06-01'": "Dates are sorted only within each customer, so one date is spread all over the index.",
+        "WHERE total > 100": "total isn’t in the index at all.",
+        "None of them; an index needs every column it covers": "It doesn’t need every column. Which one is the index sorted by first?"
+      }
+    },
+    {
+      "id": "injected-or",
+      "prompt": "f\"SELECT name FROM customers WHERE name = '{name}'\", and someone types x' OR '1'='1 as the name. What comes back?",
+      "correctOption": "Every row in the table",
+      "explanation": "The quote ends the name early, and OR '1'='1' is true for every row. A placeholder would treat the whole text as a name.",
+      "hints": {
+        "An error": "The text fits together into valid SQL. Write out the whole query and read it.",
+        "One row": "Write out the whole query. For which rows is '1'='1' true?",
+        "No rows": "No customer is called x, but there’s an OR after that. When is it true?"
+      }
+    }
+  ],
+  "courses/engineering-toolkit/10": [
+    {
+      "id": "send-again",
+      "prompt": "A client's network drops before the answer arrives, so it doesn't know if its request worked. Which request can it safely send again?",
+      "correctOption": "GET /runs/7",
+      "explanation": "GET only reads, so asking twice changes nothing. If the POST had worked the first time, sending it again would make a second run.",
+      "hints": {
+        "POST /runs with the same body": "It may have worked the first time. What would a second one do?",
+        "Both": "One of them creates something. What if it had already worked?",
+        "Neither": "One of them only reads. Is there any harm in reading twice?"
+      }
+    },
+    {
+      "id": "worth-retrying",
+      "prompt": "Your code calls an API in a loop. Which response is worth retrying automatically, after a short wait?",
+      "correctOption": "503 Service Unavailable",
+      "explanation": "A 5xx means trouble on the server, and 503 usually passes. The 4xx ones say your request is wrong, so sending it again gets the same answer.",
+      "hints": {
+        "401 Unauthorized": "You aren’t logged in, and waiting won’t change that.",
+        "404 Not Found": "The thing you asked for isn’t there, and waiting won’t change that.",
+        "422 Unprocessable Content": "The fields are invalid, and the same fields will be invalid again."
+      }
+    },
+    {
+      "id": "score-in-quotes",
+      "prompt": "Someone sends {\"name\": \"baseline\", \"score\": \"0.91\"}, with the score in quotes. score is declared as a float. What comes back?",
+      "correctOption": "201, and score is stored as the number 0.91",
+      "explanation": "Pydantic converts what it can. \"0.91\" reads cleanly as a number, so it’s stored as one. A word like \"high\" would get a 422.",
+      "hints": {
+        "422, because \"0.91\" is a string": "It would if the text couldn’t be read as a number. Can \"0.91\"?",
+        "500, because the function expected a float": "Input is checked before your function runs, so it can’t cause a crash there.",
+        "201, and score is stored as the string \"0.91\"": "The run is created, yes. But score is declared as a float, so what does Pydantic do?"
+      }
+    },
+    {
+      "id": "test-a-missing-run",
+      "prompt": "In a test, client.get(\"/runs/999\") asks for a run that doesn't exist. What does the call do?",
+      "correctOption": "It returns a response whose status_code is 404",
+      "explanation": "FastAPI turns the HTTPException into an ordinary response, and the test client hands it to you. You check its status_code.",
+      "hints": {
+        "It returns a 500, because the code raised an exception": "HTTPException is how the code says “not found” on purpose. Which status did it ask for?",
+        "It raises HTTPException in the test": "The exception stays inside the app. What does a client see instead?",
+        "It returns None": "You always get a response back, even for something that’s missing."
+      }
+    }
+  ],
+  "courses/engineering-toolkit/11": [
+    {
+      "id": "which-python",
+      "prompt": "The image starts FROM python:3.12-slim. Your laptop has Python 3.14. Which Python runs inside the container?",
+      "correctOption": "3.12, the image's",
+      "explanation": "The container sees only the image’s files, and the image has Python 3.12. Your laptop’s Python isn’t in there.",
+      "hints": {
+        "Whichever is newer": "Docker doesn’t compare them. Which files can the container see?",
+        "3.14, the laptop's": "The container can’t see your laptop’s programs. Where do its files come from?",
+        "Both, side by side": "Only one of them is in the image. Which?"
+      }
+    },
+    {
+      "id": "one-line-changed",
+      "prompt": "You change one line in app.py and build again. Which steps run again?",
+      "correctOption": "Only COPY app.py . and the steps after it",
+      "explanation": "The layers before that COPY haven’t changed, so Docker uses them again. That’s why the slow pip install comes before the code.",
+      "hints": {
+        "None: Docker notices the change at run time": "app.py is copied in while building, so the build has to notice.",
+        "All of them": "Docker keeps the layers that come before the first change.",
+        "Only RUN pip install": "requirements.txt hasn’t changed, so that layer can be used again. Which line uses app.py?"
+      }
+    },
+    {
+      "id": "loopback",
+      "prompt": "Inside the container, uvicorn listens on 127.0.0.1:8000, its default. You run with -p 8000:8000 and open localhost:8000. What happens?",
+      "correctOption": "The connection fails: 127.0.0.1 inside the container is the container's own, and the published port can't reach it",
+      "explanation": "127.0.0.1 means “this machine only”, and inside a container that’s the container. Listening on 0.0.0.0 lets the published port reach the app.",
+      "hints": {
+        "Docker refuses to start the container": "The container starts without trouble. Who can reach 127.0.0.1 inside it?",
+        "It works, but only after a reload": "Reloading doesn’t change where the app listens. Who can reach 127.0.0.1 inside the container?",
+        "It works": "The port is published, but the app has to listen where it can be reached. Whose 127.0.0.1 is it?"
+      }
+    },
+    {
+      "id": "copied-secret",
+      "prompt": "A Dockerfile does COPY .env ., then a later RUN rm .env. Is the secret out of the image?",
+      "correctOption": "No: it's still in the layer the COPY made, and anyone with the image can read it",
+      "explanation": "Each instruction adds a layer, and a later layer can’t change an earlier one. Keep .env out with a .dockerignore, and pass secrets in when the container starts.",
+      "hints": {
+        "Yes, the file was deleted": "It’s gone from the last layer. What about the layer the COPY made?",
+        "Only once the image is pushed": "Pushing sends every layer to others, which makes it worse.",
+        "Yes, if the build used --no-cache": "That option makes Docker run every step again. It doesn’t remove layers."
+      }
+    },
+    {
+      "id": "log-in-a-file",
+      "prompt": "The app writes its log to /app/app.log inside the container. The host restarts the container after a crash. What happens to that log?",
+      "correctOption": "It's gone, along with the clue to why it crashed",
+      "explanation": "The restarted app gets a fresh container, and the file was only in the old one. Print logs to standard output, and the host keeps them.",
+      "hints": {
+        "It's moved into the new container": "Nothing moves across. Each container starts from the image.",
+        "The host emails it to you": "The host collects only what the app prints. This log went to a file.",
+        "It's kept, because the image hasn't changed": "The image hasn’t changed, and the log was never in it. Where was it?"
+      }
+    }
+  ],
+  "courses/engineering-toolkit/12": [
+    {
+      "id": "where-to-start",
+      "prompt": "Where should the work start?",
+      "correctOption": "Pull the counting into a function that takes text and returns numbers",
+      "explanation": "Everything else needs it. Tests can call a function directly, and so can an API, with no file to open and nothing printed.",
+      "hints": {
+        "Write the Dockerfile": "That packs up something that runs. First give it something worth packing.",
+        "Put the script behind an API": "An API needs something to call. What would it call in this script?",
+        "Set up the deploy": "Deploying comes last. What has to exist before there’s anything to deploy?"
+      }
+    }
+  ]
+}
