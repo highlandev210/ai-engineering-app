@@ -23,5 +23,3 @@ dist-ssr
 *.sln
 *.sw?
 
-# superpowers execution workspace (git-ignored scratch)
-.superpowers/
